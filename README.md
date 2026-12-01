@@ -21,7 +21,7 @@
 * ✅ **घर का बना खास मसाला:** शुद्ध और स्वादिष्ट चाट मसाले का उपयोग।
 * ✅ **सेहतमंद विकल्प:** प्रोटीन और फाइबर से भरपूर, हर उम्र के लिए बेहतरीन।
 
-NOTE =HOME DELIVERY EXTRA CHARGE 20₹
+NOTE =HOME DELIVERY EXTRA CHARGE 30₹
 MINIMAM - 2 ORDER
 
 ## 📍 पता और संपर्क (NEAR DALMWALA HOSPITAL JIND& 74042-72553)
