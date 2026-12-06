@@ -133,7 +133,7 @@
       text-align: center;
     }
     .qr-img {
-      width: 195px;
+      width: 205px;
       max-width: 100%;
       height: auto;
       border-radius: 10px;
@@ -142,7 +142,29 @@
       display: block;
       margin: 0 auto 8px;
     }
-    .upi-text { font-size: 13px; font-weight: 800; color: #14532d; word-break: break-all; }
+    .upi-text { font-size: 13px; font-weight: 800; color: #14532d; word-break: break-all; margin-bottom: 8px; }
+    .upi-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 6px; }
+    .copy-upi-btn {
+      background: #14532d;
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .upi-app-btn {
+      background: #fff;
+      color: #14532d;
+      border: 1.5px solid #16a34a;
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-block;
+    }
     .summary-line { display: flex; justify-content: space-between; font-size: 13px; margin-top: 6px; }
     .total-line { display: flex; justify-content: space-between; font-size: 16px; font-weight: 800; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
     .order-btn {
@@ -301,7 +323,11 @@
           alt="Google Pay UPI QR Code"
         />
         <div class="upi-text" id="upi-display">UPI ID: Ranisangeeta117-1@okicici</div>
-        <div style="font-size:11px;color:#374151;margin-top:4px;">किसी भी UPI ऐप से QR स्कैन करके पेमेंट करें</div>
+        <div class="upi-actions">
+          <button type="button" class="copy-upi-btn" id="copy-upi-btn" onclick="copyUpiId()">📋 UPI ID कॉपी करें</button>
+          <a class="upi-app-btn" id="upi-intent-link" href="upi://pay?pa=Ranisangeeta117-1@okicici&pn=Sonu%20Ankurit%20Chana%20Chat&cu=INR">💳 UPI ऐप खोलें</a>
+        </div>
+        <div style="font-size:11px;color:#374151;margin-top:4px;">QR स्कैन न हो तो UPI ID कॉपी करके या UPI ऐप खोलकर पेमेंट करें</div>
       </div>
 
       <div class="summary-line"><span>आइटम राशि:</span><span id="subtotal-val">₹0</span></div>
@@ -405,6 +431,29 @@
     let modalQty = 1;
     let cart = [];
     let paymentMode = "upi";
+
+    function copyUpiId() {
+      const btn = document.getElementById("copy-upi-btn");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(UPI_ID).then(() => {
+          btn.textContent = "✓ UPI कॉपी हो गया";
+          setTimeout(() => { btn.textContent = "📋 UPI ID कॉपी करें"; }, 2000);
+        }).catch(() => fallbackCopy(UPI_ID, btn));
+      } else {
+        fallbackCopy(UPI_ID, btn);
+      }
+    }
+
+    function fallbackCopy(text, btn) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      btn.textContent = "✓ UPI कॉपी हो गया";
+      setTimeout(() => { btn.textContent = "📋 UPI ID कॉपी करें"; }, 2000);
+    }
 
     function setShiftFilter(shift, el) {
       currentShift = shift;
@@ -533,6 +582,13 @@
       document.getElementById("subtotal-val").textContent = "₹" + subtotal;
       document.getElementById("delivery-val").textContent = deliveryCharge === 0 ? "₹0 (फ्री)" : "₹" + deliveryCharge;
       document.getElementById("total-val").textContent = "₹" + total;
+
+      const upiLink = document.getElementById("upi-intent-link");
+      if (upiLink) {
+        upiLink.href = total > 0
+          ? `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent("Sonu Ankurit Chana Chat")}&am=${total}&cu=INR`
+          : `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent("Sonu Ankurit Chana Chat")}&cu=INR`;
+      }
 
       const count = cart.reduce((s, i) => s + i.qty, 0);
       const sticky = document.getElementById("sticky-bar");
