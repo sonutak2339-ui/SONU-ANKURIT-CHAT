@@ -1,1570 +1,552 @@
-```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <!-- Viewport configured for crisp mobile-first responsiveness and zero horizontal overflow -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>सोनू अंकुरित चना चाट | ताज़ा, पौष्टिक और चटपटा स्वाद</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>सोनू अंकुरित चना चाट - ऑनलाइन ऑर्डर</title>
+  <style>
+    :root {
+      --primary: #e23744;
+      --primary-dark: #c42330;
+      --accent: #16a34a;
+      --bg: #f8f8f8;
+      --card: #ffffff;
+      --text: #1c1c1c;
+      --muted: #686b78;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 92px; }
+    .hero {
+      background: linear-gradient(135deg, #d92638 0%, #f05423 100%);
+      color: #fff;
+      padding: 18px 16px 22px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+    .status-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .badge { background: rgba(255,255,255,0.18); padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .top-actions { display: flex; gap: 8px; }
+    .btn-light { background: #fff; color: var(--text); border: none; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-wa { background: #22c55e; color: #fff; border: none; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .brand-title { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+    .brand-sub { font-size: 13px; opacity: 0.95; line-height: 1.45; margin-bottom: 14px; }
+    .hero-grid { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .rating-box { background: #fff; color: var(--text); border-radius: 12px; padding: 10px 14px; text-align: center; min-width: 92px; }
+    .rating-score { background: var(--accent); color: #fff; font-weight: 800; font-size: 15px; padding: 3px 8px; border-radius: 7px; display: inline-block; margin-bottom: 4px; }
+    .rating-text { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .info-banner { flex: 1; background: rgba(255,255,255,0.16); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45; }
 
-    <!-- Tailwind CSS CDN for responsive utility styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
+    .filter-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 14px; }
+    .filter-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .chip-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    <!-- Google Fonts: Noto Sans Devanagari + Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    .menu-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .item-left { flex: 1; }
+    .veg-dot { width: 14px; height: 14px; border: 2px solid var(--accent); display: inline-flex; align-items: center; justify-content: center; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+    .veg-dot::after { content: ""; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+    .tag { display: inline-block; background: #fef2f2; color: var(--primary); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; vertical-align: middle; }
+    .item-name { font-size: 16px; font-weight: 800; margin: 6px 0 4px; }
+    .item-prices { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .item-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
 
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    .item-right { width: 122px; flex-shrink: 0; text-align: center; }
+    .dish-box {
+      width: 122px;
+      height: 102px;
+      border-radius: 12px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+    .add-btn {
+      width: 100%;
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: var(--primary); color: #fff; }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        zomato: {
-                            red: '#E23744',
-                            darkRed: '#C82330',
-                            softRed: '#FFF4F5',
-                            orange: '#FF5722',
-                            green: '#24963F',
-                            softGreen: '#EAF8EE'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    .checkout-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 16px;
+    }
+    .sec-title { font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+    .cart-empty { font-size: 13px; color: var(--muted); padding: 8px 0; }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px dashed #e5e7eb; font-size: 13px; }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--border); background: #fff; font-weight: 800; cursor: pointer; }
+    .field { margin-top: 10px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 13.5px;
+      background: #fff;
+    }
+    .pay-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .pay-tab { border: 1.5px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; cursor: pointer; background: #fff; }
+    .pay-tab.active { border-color: var(--accent); background: #f0fdf4; }
+    .qr-box {
+      margin-top: 10px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .qr-img {
+      width: 195px;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 2px solid #16a34a;
+      background: #fff;
+      display: block;
+      margin: 0 auto 8px;
+    }
+    .upi-text { font-size: 13px; font-weight: 800; color: #14532d; word-break: break-all; }
+    .summary-line { display: flex; justify-content: space-between; font-size: 13px; margin-top: 6px; }
+    .total-line { display: flex; justify-content: space-between; font-size: 16px; font-weight: 800; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .order-btn {
+      width: 100%;
+      margin-top: 12px;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
 
-    <style>
-        /* Ensure full-width responsive container without horizontal scrolling */
-        html, body {
-            width: 100%;
-            min-height: 100vh;
-            margin: 0;
-            padding: 0;
-            background-color: #F4F5F7;
-            overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
-        }
+    /* Full-width Customization Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      padding: 16px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-btn { border: none; background: #f3f4f6; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; font-weight: 800; cursor: pointer; }
+    .opt-group { margin-bottom: 14px; }
+    .opt-title { font-size: 13px; font-weight: 800; margin-bottom: 8px; }
+    .opt-choice {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .opt-choice input { width: auto; margin-right: 8px; }
+    .modal-footer { display: flex; gap: 10px; align-items: center; position: sticky; bottom: 0; background: #fff; padding-top: 10px; border-top: 1px solid var(--border); }
+    .confirm-btn { flex: 1; background: var(--primary); color: #fff; border: none; border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 800; cursor: pointer; }
 
-        /* Hide scrollbars cleanly on horizontal pill strips */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        /* Pure vegetarian square indicator */
-        .veg-mark {
-            width: 16px;
-            height: 16px;
-            border: 1.6px solid #24963F;
-            border-radius: 4px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #FFFFFF;
-            flex-shrink: 0;
-        }
-        .veg-mark::after {
-            content: '';
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: #24963F;
-        }
-
-        /* Smooth bottom/center sheet animation */
-        @keyframes sheetUp {
-            from { transform: translateY(20px); opacity: 0.35; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        .animate-sheet-up {
-            animation: sheetUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        /* Custom dish artwork frames */
-        .dish-photo-frame {
-            position: relative;
-            width: 100%;
-            height: 124px;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1.5px solid #FDE68A;
-            background: radial-gradient(circle at 30% 25%, #FFFBEB 0%, #FEF3C7 68%, #FDE68A 100%);
-        }
-        .dish-photo-frame svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-        .sheet-photo-frame {
-            width: 82px;
-            height: 82px;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1.5px solid #FDE68A;
-            background: radial-gradient(circle at 30% 25%, #FFFBEB 0%, #FEF3C7 70%, #FDE68A 100%);
-            flex-shrink: 0;
-        }
-        .sheet-photo-frame svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-    </style>
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      z-index: 40;
+      cursor: pointer;
+    }
+    .sticky-bar.show { display: flex; }
+  </style>
 </head>
-<body class="text-gray-800 antialiased flex flex-col min-h-screen w-full pb-24">
-
-    <!-- Floating Toast Notification Container -->
-    <div id="toast-area" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
-
-    <!-- Main Full-Width App Shell -->
-    <div class="w-full min-h-screen bg-white flex flex-col flex-1">
-
-        <!-- ========================================================= -->
-        <!-- 1. ZOMATO-STYLE HEADER & BRAND BANNER                     -->
-        <!-- ========================================================= -->
-        <header class="w-full bg-gradient-to-br from-[#E23744] via-[#DA2938] to-[#FF5722] text-white rounded-b-[2rem] shadow-lg px-4 sm:px-8 lg:px-12 pt-4 sm:pt-6 pb-7 relative overflow-hidden">
-            <div class="absolute -right-10 -top-10 w-52 h-52 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
-            <div class="absolute left-1/4 bottom-0 w-44 h-44 bg-amber-300/15 rounded-full blur-2xl pointer-events-none"></div>
-
-            <!-- Top Status & Action Buttons -->
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-5 relative z-10">
-                <div id="live-shift-status" class="inline-flex items-center gap-2 bg-black/25 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
-                    <span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span>
-                    <span>सुबह 7:00–10:00 व 3:00–8:00 (शाम/रात)</span>
-                </div>
-
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="openStoreSettingsModal()" class="inline-flex items-center gap-1.5 bg-white/20 hover:bg-white/30 active:scale-95 transition text-white px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer">
-                        <i class="fa-solid fa-sliders"></i>
-                        <span>UPI / नंबर सेटिंग</span>
-                    </button>
-
-                    <button type="button" onclick="shareAppOnWhatsApp()" class="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe5d] active:scale-95 transition text-white px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-md cursor-pointer">
-                        <i class="fa-brands fa-whatsapp text-sm sm:text-base"></i>
-                        <span>WhatsApp शेयर</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Brand Heading & Rating Box -->
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 relative z-10">
-                <div class="space-y-1.5">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="inline-flex items-center gap-1.5 bg-white/20 px-3 py-0.5 rounded-full text-xs font-bold">
-                            <i class="fa-solid fa-seedling text-green-300"></i> 100% शुद्ध शाकाहारी व ताज़ा
-                        </span>
-                        <span class="inline-flex items-center gap-1 bg-black/20 px-2.5 py-0.5 rounded-full text-xs font-medium">
-                            <i class="fa-solid fa-clock text-yellow-300"></i> सुबह 7–10 व 3–8 (शाम/रात)
-                        </span>
-                    </div>
-
-                    <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
-                        सोनू अंकुरित चना चाट
-                    </h1>
-                    <p class="text-white/95 text-xs sm:text-base font-medium">
-                        हाफ व फुल प्लेट • एक्स्ट्रा पनीर, स्वीट कॉर्न, मूंगफली, नींबू और अनार / अनारदाना
-                    </p>
-                </div>
-
-                <!-- Zomato Rating Badge -->
-                <div class="self-start md:self-center bg-white text-gray-800 rounded-2xl overflow-hidden shadow-lg text-center min-w-[96px]">
-                    <div class="bg-[#24963F] text-white font-black text-base sm:text-lg py-1.5 px-3 flex items-center justify-center gap-1">
-                        <span>4.9</span>
-                        <i class="fa-solid fa-star text-xs"></i>
-                    </div>
-                    <div class="py-1.5 px-2 text-[11px] font-bold text-gray-600 leading-tight">
-                        1,500+<br>रेटिंग्स
-                    </div>
-                </div>
-            </div>
-
-            <!-- Standard Fresh Ingredients Banner -->
-            <div class="mt-5 bg-white/15 border border-white/25 rounded-2xl p-3 sm:p-4 flex items-center gap-3 relative z-10">
-                <div class="w-10 h-10 rounded-xl bg-yellow-400 text-gray-900 flex items-center justify-center shrink-0 font-bold text-lg shadow-2xs">
-                    <i class="fa-solid fa-bowl-food"></i>
-                </div>
-                <p class="text-xs sm:text-sm text-white leading-snug">
-                    <span class="font-extrabold text-yellow-200">सभी चाट में शामिल:</span> खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली और अनार / अनारदाना!
-                </p>
-            </div>
-        </header>
-
-        <!-- ========================================================= -->
-        <!-- 2. TIMING MENU SWITCHER, SEARCH & CATEGORY FILTERS         -->
-        <!-- ========================================================= -->
-        <div class="sticky top-0 z-30 w-full bg-white/95 backdrop-blur-md border-b border-gray-200 px-4 sm:px-8 lg:px-12 py-3.5 mt-3 space-y-3">
-            <!-- Two-Shift Timing Switcher -->
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2.5 border-b border-gray-100">
-                <span class="text-xs font-extrabold text-gray-700 flex items-center gap-1.5">
-                    <i class="fa-regular fa-clock text-zomato-red"></i>
-                    <span>टाइमिंग मेनू चुनें:</span>
-                </span>
-                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-                    <button type="button" data-timing="all" onclick="setTimingFilter('all')" class="timing-tab bg-gray-900 text-white border border-gray-900 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
-                        सभी मेनू (7)
-                    </button>
-                    <button type="button" data-timing="morning" onclick="setTimingFilter('morning')" class="timing-tab bg-amber-50 text-amber-900 border border-amber-200 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
-                        🌅 सुबह 7:00 से 10:00
-                    </button>
-                    <button type="button" data-timing="evening" onclick="setTimingFilter('evening')" class="timing-tab bg-indigo-50 text-indigo-900 border border-indigo-200 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
-                        🌆 3:00 से 8:00 (शाम/रात)
-                    </button>
-                </div>
-            </div>
-
-            <!-- Search & Category Pills -->
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-                <div class="relative flex-1 max-w-xl">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-                    <input id="search-input" type="text" oninput="applyFilters()" placeholder="चाट खोजें (अंकुरित चना, मूंग-मोठ, उबला, कॉर्न, पनीर, अनार)..."
-                        class="w-full bg-gray-100 hover:bg-gray-200/70 focus:bg-white border border-transparent focus:border-zomato-red rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-gray-800 outline-none transition">
-                </div>
-
-                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-                    <button type="button" data-cat="all" onclick="setCategoryFilter('all')" class="cat-tab bg-zomato-red text-white border border-zomato-red px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
-                        सभी (7)
-                    </button>
-                    <button type="button" data-cat="sprouts" onclick="setCategoryFilter('sprouts')" class="cat-tab bg-white text-gray-700 border border-gray-200 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
-                        🌱 अंकुरित चाट
-                    </button>
-                    <button type="button" data-cat="boiled" onclick="setCategoryFilter('boiled')" class="cat-tab bg-white text-gray-700 border border-gray-200 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
-                        🍲 उबला चाट
-                    </button>
-                    <button type="button" data-cat="special" onclick="setCategoryFilter('special')" class="cat-tab bg-white text-gray-700 border border-gray-200 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
-                        🧀 स्पेशल पनीर
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- ========================================================= -->
-        <!-- 3. MENU ITEMS GRID                                        -->
-        <!-- ========================================================= -->
-        <main class="w-full flex-1 px-4 sm:px-8 lg:px-12 pt-5 pb-10">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <h2 class="text-lg sm:text-xl font-black text-gray-900 flex items-center gap-2">
-                    <span id="menu-heading-title">ताज़ा चाट मेन्यू</span>
-                    <span id="menu-count" class="text-xs sm:text-sm font-semibold text-gray-500">(7 आइटम)</span>
-                </h2>
-                <span class="text-xs font-bold text-zomato-green bg-zomato-softGreen px-3 py-1 rounded-full border border-green-200">
-                    <i class="fa-solid fa-utensils mr-1"></i> ADD दबाकर हाफ/फुल व एक्स्ट्रा चुनें
-                </span>
-            </div>
-
-            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6"></div>
-
-            <!-- Empty Search Message -->
-            <div id="empty-menu" class="hidden text-center py-14">
-                <div class="w-16 h-16 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mx-auto mb-3 text-2xl">
-                    <i class="fa-solid fa-bowl-rice"></i>
-                </div>
-                <p class="font-extrabold text-base text-gray-800">कोई चाट नहीं मिली</p>
-                <p class="text-xs sm:text-sm text-gray-500 mt-1">कृपया दूसरा नाम लिखें या समय/कैटेगरी फ़िल्टर बदलें।</p>
-            </div>
-        </main>
-
-        <!-- ========================================================= -->
-        <!-- 4. FOOTER                                                 -->
-        <!-- ========================================================= -->
-        <footer class="w-full bg-gray-900 text-gray-300 px-4 sm:px-8 lg:px-12 py-7 mt-auto">
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-gray-800 pb-5">
-                <div class="text-center sm:text-left">
-                    <h3 class="font-black text-white text-lg">सोनू अंकुरित चना चाट</h3>
-                    <p class="text-xs sm:text-sm text-gray-400 mt-0.5">समय: सुबह 7:00–10:00 और 3:00–8:00 (शाम/रात) • खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली व अनार/अनारदाना</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="openStoreSettingsModal()" class="bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition cursor-pointer">
-                        <i class="fa-solid fa-pen-to-square mr-1"></i> नंबर / UPI बदलें
-                    </button>
-                    <button type="button" onclick="shareAppOnWhatsApp()" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-md transition cursor-pointer">
-                        <i class="fa-brands fa-whatsapp text-base"></i> ऐप शेयर करें
-                    </button>
-                </div>
-            </div>
-            <div class="pt-4 flex flex-wrap justify-center sm:justify-between items-center gap-2 text-xs text-gray-500">
-                <span>© 2026 सोनू अंकुरित चना चाट</span>
-                <span>मोबाइल: <strong class="text-gray-300" id="footer-phone-display">9876543210</strong> • UPI: <strong class="text-gray-300" id="footer-upi-display">Ranisangeeta117-1@okicici</strong></span>
-            </div>
-        </footer>
+<body>
+  <header class="hero">
+    <div class="status-row">
+      <span class="badge" id="shift-status">🕒 समय: सुबह 7–10 व शाम/रात 3–8</span>
+      <div class="top-actions">
+        <button type="button" class="btn-light" onclick="openSettings()">⚙️ नंबर सेटिंग</button>
+        <button type="button" class="btn-wa" onclick="shareAppWhatsApp()">📲 WhatsApp शेयर</button>
+      </div>
     </div>
-
-    <!-- ========================================================= -->
-    <!-- FLOATING BOTTOM CART BAR                                  -->
-    <!-- ========================================================= -->
-    <div id="bottom-cart-bar" class="fixed bottom-0 left-0 right-0 w-full z-40 hidden animate-sheet-up bg-white/95 backdrop-blur-md border-t border-gray-200 px-4 sm:px-8 lg:px-12 py-3 shadow-[0_-8px_24px_rgba(0,0,0,0.12)]">
-        <div onclick="openCartModal()" class="w-full bg-zomato-red hover:bg-zomato-darkRed active:scale-[0.99] transition cursor-pointer text-white rounded-2xl p-3.5 sm:px-6 shadow-lg flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div id="bottom-cart-count" class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center font-black text-base">1</div>
-                <div>
-                    <p id="bottom-cart-label" class="text-xs font-bold text-white/90">1 आइटम कार्ट में</p>
-                    <p class="text-base sm:text-lg font-black leading-tight">
-                        ₹<span id="bottom-cart-total">0</span> <span class="text-xs font-normal text-white/85">+ डिलीवरी / छूट</span>
-                    </p>
-                </div>
-            </div>
-            <div class="bg-white text-zomato-red font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-2xs">
-                <span>कार्ट देखें</span>
-                <i class="fa-solid fa-arrow-right"></i>
-            </div>
-        </div>
+    <h1 class="brand-title">सोनू अंकुरित चना चाट</h1>
+    <p class="brand-sub">सुबह 7:00–10:00 व 3:00–8:00 (शाम/रात) • हाफ व फुल प्लेट • खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली व अनार/अनारदाना सहित</p>
+    <div class="hero-grid">
+      <div class="rating-box">
+        <div class="rating-score">4.9 ★</div>
+        <div class="rating-text">ताज़ा व शुद्ध</div>
+      </div>
+      <div class="info-banner">
+        सभी चाट में <strong>खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली और अनार/अनारदाना</strong> शामिल। ₹150+ ऑर्डर पर <strong>मुफ़्त डिलीवरी</strong> (अन्यथा ₹20)।
+      </div>
     </div>
+  </header>
 
-    <!-- ========================================================= -->
-    <!-- FULL-WIDTH CUSTOMIZATION BOTTOM SHEET / MODAL             -->
-    <!-- ========================================================= -->
-    <div id="customize-sheet" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="sheet-dish-title">
-        <div onclick="closeCustomizeSheet()" class="fixed inset-0 bg-black/60 backdrop-blur-xs"></div>
+  <main class="container">
+    <section class="filter-card">
+      <div class="filter-title">टाइमिंग मेनू चुनें:</div>
+      <div class="chip-row">
+        <button type="button" class="chip active" data-shift="all" onclick="setShiftFilter('all', this)">सभी मेनू (7)</button>
+        <button type="button" class="chip" data-shift="morning" onclick="setShiftFilter('morning', this)">🌅 सुबह 7:00 – 10:00</button>
+        <button type="button" class="chip" data-shift="evening" onclick="setShiftFilter('evening', this)">🌆 3:00 – 8:00 (शाम/रात)</button>
+      </div>
+    </section>
 
-        <div class="fixed inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center sm:p-4 pointer-events-none">
-            <div class="pointer-events-auto w-full sm:max-w-xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden animate-sheet-up">
+    <section id="menu-list"></section>
 
-                <!-- Header -->
-                <div class="px-4 sm:px-5 pt-2.5 pb-3.5 border-b border-gray-100 bg-white shrink-0">
-                    <div class="w-11 h-1.5 bg-gray-300 rounded-full mx-auto mb-2.5 sm:hidden"></div>
-                    <div class="flex items-start justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div id="sheet-dish-artwork" class="sheet-photo-frame"></div>
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-1.5 flex-wrap">
-                                    <span class="veg-mark"></span>
-                                    <span id="sheet-dish-tag" class="text-[11px] font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-700">स्पेशल</span>
-                                </div>
-                                <h3 id="sheet-dish-title" class="font-black text-base sm:text-lg text-gray-900 leading-snug mt-0.5 truncate">अंकुरित चना चाट</h3>
-                                <p id="sheet-dish-desc" class="text-xs text-gray-500 line-clamp-2 mt-0.5">खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली और अनार / अनारदाना सहित</p>
-                            </div>
-                        </div>
+    <section class="checkout-card" id="checkout-section">
+      <h2 class="sec-title">आपका ऑर्डर व बिल</h2>
+      <div id="cart-items"></div>
 
-                        <button type="button" onclick="closeCustomizeSheet()" aria-label="बंद करें" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-700 shrink-0 cursor-pointer">
-                            <i class="fa-solid fa-xmark text-base"></i>
-                        </button>
-                    </div>
-                </div>
+      <div class="field">
+        <label for="order-type">ऑर्डर का तरीका</label>
+        <select id="order-type" onchange="renderCart()">
+          <option value="delivery">होम डिलीवरी (₹150 से कम पर ₹20, ₹150+ पर फ्री)</option>
+          <option value="pickup">दुकान से पिकअप (₹0 चार्ज)</option>
+        </select>
+      </div>
 
-                <!-- Scrollable Options -->
-                <div class="p-4 sm:p-5 overflow-y-auto space-y-4 bg-gray-50/80 flex-1">
+      <div class="field">
+        <label for="time-slot">टाइम स्लॉट चुनें</label>
+        <select id="time-slot">
+          <option value="सुबह 7:00 – 8:30">सुबह 7:00 – 8:30</option>
+          <option value="सुबह 8:30 – 10:00">सुबह 8:30 – 10:00</option>
+          <option value="शाम 3:00 – 5:30">शाम 3:00 – 5:30</option>
+          <option value="शाम/रात 5:30 – 8:00">शाम/रात 5:30 – 8:00</option>
+        </select>
+      </div>
 
-                    <!-- 1. Plate Size -->
-                    <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-2xs">
-                        <div class="flex items-center justify-between mb-3">
-                            <div>
-                                <h4 class="font-extrabold text-sm sm:text-base text-gray-900">प्लेट चुनें (Half / Full Plate)</h4>
-                                <p class="text-xs text-gray-500">अपनी पसंद के अनुसार हाफ या फुल प्लेट चुनें</p>
-                            </div>
-                            <span class="text-[11px] font-bold bg-red-50 text-zomato-red px-2.5 py-0.5 rounded-md">अनिवार्य</span>
-                        </div>
+      <div class="field">
+        <label for="cust-name">आपका नाम</label>
+        <input type="text" id="cust-name" placeholder="नाम लिखें" />
+      </div>
 
-                        <div class="grid grid-cols-2 gap-3">
-                            <button type="button" id="opt-size-half" onclick="setSheetPlateSize('half')" class="border-2 border-zomato-red bg-zomato-softRed rounded-xl p-3 text-left transition flex items-center justify-between cursor-pointer">
-                                <div>
-                                    <p class="font-extrabold text-xs sm:text-sm text-gray-900">हाफ प्लेट</p>
-                                    <p class="text-sm font-black text-zomato-red mt-0.5">₹<span id="sheet-half-price">30</span></p>
-                                </div>
-                                <span id="dot-size-half" class="w-5 h-5 rounded-full border-2 border-zomato-red flex items-center justify-center shrink-0">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-zomato-red"></span>
-                                </span>
-                            </button>
+      <div class="field">
+        <label for="cust-address">पता / लोकेशन</label>
+        <input type="text" id="cust-address" placeholder="मकान / गली / एरिया का पता लिखें" />
+      </div>
 
-                            <button type="button" id="opt-size-full" onclick="setSheetPlateSize('full')" class="border-2 border-gray-200 bg-white rounded-xl p-3 text-left transition flex items-center justify-between cursor-pointer">
-                                <div>
-                                    <p class="font-extrabold text-xs sm:text-sm text-gray-900">फुल प्लेट</p>
-                                    <p class="text-sm font-black text-gray-800 mt-0.5">₹<span id="sheet-full-price">50</span></p>
-                                </div>
-                                <span id="dot-size-full" class="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center shrink-0"></span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 2. Extra Toppings -->
-                    <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-2xs">
-                        <div class="mb-3">
-                            <h4 class="font-extrabold text-sm sm:text-base text-gray-900">एक्स्ट्रा टॉपिंग्स डलवाएं</h4>
-                            <p class="text-xs text-gray-500">एक्स्ट्रा पनीर, स्वीट कॉर्न, मूंगफली, अनार / अनारदाना या नींबू चुनें</p>
-                        </div>
-
-                        <div class="space-y-2.5">
-                            <label class="flex items-center justify-between gap-2 p-3 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <input type="checkbox" value="paneer" data-label="एक्स्ट्रा पनीर" data-price="15" onchange="recalcSheetTotal()" class="sheet-addon w-4 h-4 accent-zomato-red rounded shrink-0">
-                                    <div class="min-w-0">
-                                        <p class="text-xs sm:text-sm font-bold text-gray-900 truncate">🧀 एक्स्ट्रा पनीर</p>
-                                        <p class="text-[11px] text-gray-500">ताज़ा मलाई पनीर के टुकड़े</p>
-                                    </div>
-                                </div>
-                                <span class="text-xs sm:text-sm font-black text-gray-800 shrink-0">+₹15</span>
-                            </label>
-
-                            <label class="flex items-center justify-between gap-2 p-3 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <input type="checkbox" value="corn" data-label="एक्स्ट्रा स्वीट कॉर्न" data-price="10" onchange="recalcSheetTotal()" class="sheet-addon w-4 h-4 accent-zomato-red rounded shrink-0">
-                                    <div class="min-w-0">
-                                        <p class="text-xs sm:text-sm font-bold text-gray-900 truncate">🌽 एक्स्ट्रा स्वीट कॉर्न</p>
-                                        <p class="text-[11px] text-gray-500">मीठे उबले स्वीट कॉर्न दाने</p>
-                                    </div>
-                                </div>
-                                <span class="text-xs sm:text-sm font-black text-gray-800 shrink-0">+₹10</span>
-                            </label>
-
-                            <label class="flex items-center justify-between gap-2 p-3 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <input type="checkbox" value="peanut" data-label="एक्स्ट्रा मूंगफली" data-price="10" onchange="recalcSheetTotal()" class="sheet-addon w-4 h-4 accent-zomato-red rounded shrink-0">
-                                    <div class="min-w-0">
-                                        <p class="text-xs sm:text-sm font-bold text-gray-900 truncate">🥜 एक्स्ट्रा मूंगफली</p>
-                                        <p class="text-[11px] text-gray-500">क्रंची भुनी हुई मूंगफली</p>
-                                    </div>
-                                </div>
-                                <span class="text-xs sm:text-sm font-black text-gray-800 shrink-0">+₹10</span>
-                            </label>
-
-                            <label class="flex items-center justify-between gap-2 p-3 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <input type="checkbox" value="anar" data-label="एक्स्ट्रा अनार / अनारदाना" data-price="15" onchange="recalcSheetTotal()" class="sheet-addon w-4 h-4 accent-zomato-red rounded shrink-0">
-                                    <div class="min-w-0">
-                                        <p class="text-xs sm:text-sm font-bold text-gray-900 truncate">🍎 एक्स्ट्रा अनार / अनारदाना</p>
-                                        <p class="text-[11px] text-gray-500">ताज़ा अनार के दाने व अनारदाना</p>
-                                    </div>
-                                </div>
-                                <span class="text-xs sm:text-sm font-black text-gray-800 shrink-0">+₹15</span>
-                            </label>
-
-                            <label class="flex items-center justify-between gap-2 p-3 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <input type="checkbox" value="lemon" data-label="एक्स्ट्रा नींबू" data-price="5" onchange="recalcSheetTotal()" class="sheet-addon w-4 h-4 accent-zomato-red rounded shrink-0">
-                                    <div class="min-w-0">
-                                        <p class="text-xs sm:text-sm font-bold text-gray-900 truncate">🍋 एक्स्ट्रा नींबू</p>
-                                        <p class="text-[11px] text-gray-500">ताज़ा रसीला नींबू का टुकड़ा</p>
-                                    </div>
-                                </div>
-                                <span class="text-xs sm:text-sm font-black text-gray-800 shrink-0">+₹5</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- 3. Spice / Taste Level -->
-                    <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-2xs">
-                        <h4 class="font-extrabold text-sm sm:text-base text-gray-900 mb-2.5">स्वाद / तीखापन कैसा रखें?</h4>
-                        <div class="grid grid-cols-3 gap-2">
-                            <button type="button" onclick="setSheetSpice('कम तीखा')" class="spice-option border border-gray-200 text-gray-700 py-2.5 px-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
-                                🙂 कम तीखा
-                            </button>
-                            <button type="button" onclick="setSheetSpice('मीडियम चटपटा')" class="spice-option border-2 border-zomato-red bg-zomato-softRed text-zomato-red py-2.5 px-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer">
-                                😋 मीडियम चटपटा
-                            </button>
-                            <button type="button" onclick="setSheetSpice('तीखा मसालेदार')" class="spice-option border border-gray-200 text-gray-700 py-2.5 px-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
-                                🌶️ तीखा मसालेदार
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Bottom Stepper (- / +) & Add Button -->
-                <div class="p-3.5 sm:p-4 bg-white border-t border-gray-200 flex items-center gap-3 shrink-0">
-                    <div class="flex items-center border-2 border-zomato-red bg-zomato-softRed rounded-xl px-2 py-1.5 shrink-0">
-                        <button type="button" onclick="stepSheetQty(-1)" aria-label="घटाएं" class="w-8 h-8 flex items-center justify-center text-zomato-red font-black text-lg active:scale-90 cursor-pointer">−</button>
-                        <span id="sheet-qty-val" class="w-7 text-center font-black text-gray-900 text-base">1</span>
-                        <button type="button" onclick="stepSheetQty(1)" aria-label="बढ़ाएं" class="w-8 h-8 flex items-center justify-center text-zomato-red font-black text-lg active:scale-90 cursor-pointer">+</button>
-                    </div>
-
-                    <button type="button" onclick="addCustomizedItemToCart()" class="flex-1 bg-zomato-red hover:bg-zomato-darkRed active:scale-[0.98] transition text-white font-black py-3.5 px-4 rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs sm:text-base cursor-pointer">
-                        <span>कार्ट में जोड़ें</span>
-                        <span>•</span>
-                        <span>₹<span id="sheet-total-price">30</span></span>
-                    </button>
-                </div>
-            </div>
+      <div class="pay-tabs">
+        <div class="pay-tab active" id="tab-upi" onclick="setPayment('upi')">
+          <div style="font-size:13px;font-weight:800;">ऑनलाइन UPI / QR</div>
+          <div style="font-size:11px;color:#555;">GPay, PhonePe, Paytm</div>
         </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- CART, DELIVERY, TIME SLOT, UPI/QR & WHATSAPP CHECKOUT MODAL -->
-    <!-- ========================================================= -->
-    <div id="cart-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="आपका कार्ट व ऑर्डर">
-        <div onclick="closeCartModal()" class="fixed inset-0 bg-black/60 backdrop-blur-xs"></div>
-
-        <div class="fixed inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center sm:p-4 pointer-events-none">
-            <div class="pointer-events-auto w-full sm:max-w-2xl bg-[#F4F5F7] rounded-t-3xl sm:rounded-3xl shadow-2xl h-[92vh] sm:h-[88vh] flex flex-col overflow-hidden animate-sheet-up">
-
-                <!-- Cart Header -->
-                <div class="bg-white px-4 sm:px-6 py-4 border-b border-gray-200 flex items-center justify-between shrink-0">
-                    <div class="flex items-center gap-3">
-                        <button type="button" onclick="closeCartModal()" aria-label="वापस जाएं" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-700 cursor-pointer">
-                            <i class="fa-solid fa-arrow-left"></i>
-                        </button>
-                        <div>
-                            <h3 class="font-black text-base sm:text-lg text-gray-900">आपका कार्ट व ऑर्डर</h3>
-                            <p class="text-xs text-gray-500">सोनू अंकुरित चना चाट</p>
-                        </div>
-                    </div>
-                    <button type="button" onclick="resetCart()" class="text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg cursor-pointer">
-                        कार्ट साफ़ करें
-                    </button>
-                </div>
-
-                <!-- Scrollable Cart Body -->
-                <div class="p-4 sm:p-6 overflow-y-auto space-y-4 flex-1">
-
-                    <!-- Cart Items -->
-                    <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-2xs">
-                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-400 mb-3">चुने गए आइटम्स</h4>
-                        <div id="cart-items-list" class="divide-y divide-gray-100 space-y-3"></div>
-                        <button type="button" onclick="closeCartModal()" class="mt-3.5 w-full py-2.5 border border-dashed border-zomato-red text-zomato-red rounded-xl text-xs sm:text-sm font-bold hover:bg-zomato-softRed transition cursor-pointer">
-                            + और चाट जोड़ें
-                        </button>
-                    </div>
-
-                    <!-- Delivery vs Pickup -->
-                    <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-2xs">
-                        <h4 class="font-extrabold text-sm text-gray-900 mb-2.5">डिलीवरी या पिकअप चुनें</h4>
-                        <div class="grid grid-cols-2 gap-3">
-                            <button type="button" id="mode-delivery-btn" onclick="setDeliveryMode('delivery')" class="border-2 border-zomato-red bg-zomato-softRed text-zomato-red p-3 rounded-xl text-left transition cursor-pointer">
-                                <p class="font-extrabold text-xs sm:text-sm">🛵 होम डिलीवरी</p>
-                                <p class="text-[11px] text-gray-600 mt-0.5">₹150+ पर फ्री, अन्यथा ₹20</p>
-                            </button>
-                            <button type="button" id="mode-pickup-btn" onclick="setDeliveryMode('pickup')" class="border-2 border-gray-200 bg-white text-gray-700 p-3 rounded-xl text-left transition cursor-pointer">
-                                <p class="font-extrabold text-xs sm:text-sm">🛍️ दुकान से पिकअप</p>
-                                <p class="text-[11px] text-zomato-green font-bold mt-0.5">₹0 डिलीवरी चार्ज</p>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Time Slot Selection (Morning 7-10 & Evening/Night 3-8) -->
-                    <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-2xs">
-                        <h4 class="font-extrabold text-sm text-gray-900 mb-2">समय स्लॉट चुनें (Time Slot)</h4>
-                        <select id="slot-select" onchange="handleSlotChange()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-gray-800 outline-none focus:border-zomato-red">
-                            <optgroup label="🌅 सुबह 7:00 से 10:00 तक">
-                                <option value="सुबह 7:00 - 8:00 बजे">सुबह 7:00 - 8:00 बजे</option>
-                                <option value="सुबह 8:00 - 9:00 बजे">सुबह 8:00 - 9:00 बजे</option>
-                                <option value="सुबह 9:00 - 10:00 बजे">सुबह 9:00 - 10:00 बजे</option>
-                            </optgroup>
-                            <optgroup label="🌆 3:00 से 8:00 (शाम/रात) तक">
-                                <option value="3:00 - 4:30 बजे (शाम)">3:00 - 4:30 बजे (शाम)</option>
-                                <option value="4:30 - 6:00 बजे (शाम)">4:30 - 6:00 बजे (शाम)</option>
-                                <option value="6:00 - 8:00 बजे (शाम/रात)">6:00 - 8:00 बजे (शाम/रात)</option>
-                            </optgroup>
-                            <option value="custom">✍️ अपना समय लिखें</option>
-                        </select>
-                        <input type="text" id="custom-slot-input" placeholder="अपना समय लिखें (उदाहरण: सुबह 8:30 या शाम 5:15)" class="hidden mt-2.5 w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-zomato-red">
-                    </div>
-
-                    <!-- Payment Method -->
-                    <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-2xs">
-                        <h4 class="font-extrabold text-sm text-gray-900 mb-2.5">पेमेंट विकल्प चुनें</h4>
-                        <div class="grid grid-cols-2 gap-3">
-                            <button type="button" id="pay-upi-btn" onclick="setPaymentMethod('upi')" class="border-2 border-zomato-green bg-zomato-softGreen text-zomato-green p-3 rounded-xl text-left transition cursor-pointer">
-                                <p class="font-extrabold text-xs sm:text-sm">📱 ऑनलाइन UPI / QR</p>
-                                <p class="text-[11px] text-gray-600 mt-0.5">GPay, PhonePe, Paytm</p>
-                            </button>
-                            <button type="button" id="pay-cod-btn" onclick="setPaymentMethod('cod')" class="border-2 border-gray-200 bg-white text-gray-700 p-3 rounded-xl text-left transition cursor-pointer">
-                                <p class="font-extrabold text-xs sm:text-sm">💵 कैश / पे ऑन डिलीवरी</p>
-                                <p class="text-[11px] text-gray-500 mt-0.5">डिलीवरी या पिकअप पर कैश</p>
-                            </button>
-                        </div>
-
-                        <!-- QR Image (qr.jpg) + UPI ID (Ranisangeeta117-1@okicici) -->
-                        <div id="upi-qr-panel" class="mt-3 bg-emerald-50/80 border border-green-200 rounded-xl p-3.5 flex flex-col sm:flex-row items-center gap-3.5">
-                            <img
-                                id="gpay-qr-img"
-                                src="qr.jpg"
-                                alt="Google Pay UPI QR Code"
-                                onerror="this.src='https://placehold.co/180x180/FFFFFF/166534?text=qr.jpg'"
-                                class="w-36 h-36 rounded-xl border-2 border-green-600 bg-white object-contain p-1 shrink-0"
-                            />
-                            <div class="min-w-0 flex-1 text-center sm:text-left">
-                                <p class="text-xs sm:text-sm font-extrabold text-gray-900">सोनू अंकुरित चना चाट</p>
-                                <p class="text-xs text-gray-700 mt-0.5 break-all">UPI ID: <span id="checkout-upi-label" class="font-mono font-bold text-gray-900">Ranisangeeta117-1@okicici</span></p>
-                                <p class="text-[11px] text-gray-500 mt-1">रिपॉज़िटरी में <code class="font-mono">qr.jpg</code> अपलोड करने पर QR छवि दिखेगी।</p>
-                                <div class="mt-2.5 flex flex-wrap justify-center sm:justify-start gap-2">
-                                    <button type="button" onclick="copyCurrentUpi()" class="bg-white border border-green-300 text-zomato-green px-2.5 py-1 rounded-lg text-xs font-extrabold active:scale-95 cursor-pointer">
-                                        <i class="fa-regular fa-copy mr-1"></i> UPI कॉपी
-                                    </button>
-                                    <button type="button" id="upi-paid-toggle" onclick="toggleUpiPaid()" class="bg-zomato-green text-white px-3 py-1 rounded-lg text-xs font-extrabold active:scale-95 cursor-pointer">
-                                        पेमेंट कर दिया
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Customer Info & Coupon -->
-                    <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-2xs space-y-3">
-                        <h4 class="font-extrabold text-sm text-gray-900">ग्राहक जानकारी व कूपन</h4>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <input type="text" id="customer-name" placeholder="आपका नाम *" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-zomato-red">
-                            <input type="tel" id="customer-phone" maxlength="10" placeholder="मोबाइल नंबर *" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-zomato-red">
-                        </div>
-                        <div id="delivery-address-box">
-                            <textarea id="customer-address" rows="2" placeholder="होम डिलीवरी के लिए पूरा पता *" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-zomato-red"></textarea>
-                        </div>
-                        <div class="flex gap-2">
-                            <input type="text" id="coupon-code-input" placeholder="कूपन कोड (SONU10 से 10% छूट)" class="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm uppercase font-bold outline-none focus:border-zomato-red">
-                            <button type="button" onclick="applyCouponCode()" class="bg-gray-900 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl active:scale-95 cursor-pointer">
-                                लागू करें
-                            </button>
-                        </div>
-                        <p id="coupon-feedback" class="text-xs font-bold hidden"></p>
-                    </div>
-
-                    <!-- Final Bill Summary -->
-                    <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-2xs space-y-2 text-xs sm:text-sm">
-                        <h4 class="font-extrabold text-sm text-gray-900 mb-1">बिल विवरण</h4>
-                        <div class="flex justify-between text-gray-600">
-                            <span>आइटम राशि</span>
-                            <span class="font-bold text-gray-900">₹<span id="summary-items">0</span></span>
-                        </div>
-                        <div id="summary-discount-row" class="hidden flex justify-between text-zomato-green font-bold">
-                            <span>कूपन छूट (SONU10 - 10%)</span>
-                            <span>-₹<span id="summary-discount">0</span></span>
-                        </div>
-                        <div class="flex justify-between text-gray-600">
-                            <span>डिलीवरी चार्ज <span id="summary-delivery-hint" class="text-[11px] text-gray-400"></span></span>
-                            <span id="summary-delivery" class="font-bold text-gray-900">₹20</span>
-                        </div>
-                        <div class="border-t border-dashed border-gray-200 pt-2.5 flex justify-between text-base font-black text-gray-900">
-                            <span>कुल राशि</span>
-                            <span class="text-zomato-red text-lg">₹<span id="summary-total">0</span></span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Sticky WhatsApp Order Footer -->
-                <div class="p-3.5 sm:p-4 bg-white border-t border-gray-200 shrink-0">
-                    <button type="button" onclick="sendOrderOnWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] active:scale-[0.99] transition text-white font-black py-3.5 px-5 rounded-2xl shadow-lg flex items-center justify-center gap-2 text-xs sm:text-base cursor-pointer">
-                        <i class="fa-brands fa-whatsapp text-xl"></i>
-                        <span>WhatsApp पर ऑर्डर भेजें • ₹<span id="whatsapp-btn-total">0</span></span>
-                    </button>
-                </div>
-            </div>
+        <div class="pay-tab" id="tab-cod" onclick="setPayment('cod')">
+          <div style="font-size:13px;font-weight:800;">कैश / डिलीवरी पर</div>
+          <div style="font-size:11px;color:#555;">मिलने पर नकद भुगतान</div>
         </div>
-    </div>
+      </div>
 
-    <!-- ========================================================= -->
-    <!-- STORE SETTINGS MODAL                                      -->
-    <!-- ========================================================= -->
-    <div id="settings-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="WhatsApp नंबर व UPI सेटिंग">
-        <div onclick="closeStoreSettingsModal()" class="fixed inset-0 bg-black/60 backdrop-blur-xs"></div>
-        <div class="fixed inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center sm:p-4 pointer-events-none">
-            <div class="pointer-events-auto w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4 animate-sheet-up">
-                <div class="flex items-center justify-between">
-                    <h3 class="font-black text-base sm:text-lg text-gray-900">WhatsApp नंबर, UPI व लिंक सेटिंग</h3>
-                    <button type="button" onclick="closeStoreSettingsModal()" aria-label="बंद करें" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 cursor-pointer">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
+      <div class="qr-box" id="qr-box">
+        <img
+          id="gpay-qr-img"
+          class="qr-img"
+          src="qr.jpg"
+          alt="Google Pay UPI QR Code"
+        />
+        <div class="upi-text" id="upi-display">UPI ID: Ranisangeeta117-1@okicici</div>
+        <div style="font-size:11px;color:#374151;margin-top:4px;">किसी भी UPI ऐप से QR स्कैन करके पेमेंट करें</div>
+      </div>
 
-                <div class="space-y-3 text-xs sm:text-sm">
-                    <div>
-                        <label class="block font-bold text-gray-700 mb-1">दुकान का WhatsApp नंबर (10 अंक)</label>
-                        <input type="tel" id="setting-whatsapp" maxlength="12" placeholder="9876543210" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-zomato-red">
-                    </div>
-                    <div>
-                        <label class="block font-bold text-gray-700 mb-1">UPI ID</label>
-                        <input type="text" id="setting-upi" placeholder="Ranisangeeta117-1@okicici" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-zomato-red">
-                    </div>
-                    <div>
-                        <label class="block font-bold text-gray-700 mb-1">ऐप शेयर लिंक</label>
-                        <div class="flex gap-2">
-                            <input type="text" id="setting-link" class="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-zomato-red">
-                            <button type="button" onclick="copyShareLink()" class="bg-gray-900 text-white font-bold text-xs px-3 py-2 rounded-xl shrink-0 cursor-pointer">
-                                लिंक कॉपी
-                            </button>
-                        </div>
-                    </div>
-                </div>
+      <div class="summary-line"><span>आइटम राशि:</span><span id="subtotal-val">₹0</span></div>
+      <div class="summary-line"><span>डिलीवरी चार्ज:</span><span id="delivery-val">₹0</span></div>
+      <div class="total-line"><span>कुल देय राशि:</span><span id="total-val">₹0</span></div>
 
-                <button type="button" onclick="saveStoreSettings()" class="w-full bg-zomato-red hover:bg-zomato-darkRed text-white font-black py-3 rounded-xl text-sm shadow-md cursor-pointer">
-                    सेव करें
-                </button>
-            </div>
+      <button type="button" class="order-btn" onclick="sendOrderWhatsApp()">📲 WhatsApp पर ऑर्डर भेजें</button>
+    </section>
+  </main>
+
+  <div class="sticky-bar" id="sticky-bar" onclick="document.getElementById('checkout-section').scrollIntoView({ behavior: 'smooth' })">
+    <span id="sticky-summary">0 आइटम • ₹0</span>
+    <span>ऑर्डर देखें ↓</span>
+  </div>
+
+  <!-- Customization Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div id="m-title" style="font-size:17px;font-weight:800;"></div>
+          <div id="m-sub" style="font-size:12px;color:#686b78;"></div>
         </div>
+        <button type="button" class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+
+      <div class="opt-group">
+        <div class="opt-title">प्लेट साइज चुनें</div>
+        <label class="opt-choice">
+          <span><input type="radio" name="plateSize" value="half" checked onchange="updateModalTotal()" /> हाफ प्लेट</span>
+          <strong id="m-half-price">₹0</strong>
+        </label>
+        <label class="opt-choice">
+          <span><input type="radio" name="plateSize" value="full" onchange="updateModalTotal()" /> फुल प्लेट</span>
+          <strong id="m-full-price">₹0</strong>
+        </label>
+      </div>
+
+      <div class="opt-group">
+        <div class="opt-title">एक्स्ट्रा टॉपिंग्स जोड़ें</div>
+        <label class="opt-choice">
+          <span><input type="checkbox" class="extra-opt" data-label="एक्स्ट्रा पनीर" data-price="15" onchange="updateModalTotal()" /> एक्स्ट्रा पनीर</span>
+          <strong>+₹15</strong>
+        </label>
+        <label class="opt-choice">
+          <span><input type="checkbox" class="extra-opt" data-label="एक्स्ट्रा स्वीट कॉर्न" data-price="10" onchange="updateModalTotal()" /> एक्स्ट्रा स्वीट कॉर्न</span>
+          <strong>+₹10</strong>
+        </label>
+        <label class="opt-choice">
+          <span><input type="checkbox" class="extra-opt" data-label="एक्स्ट्रा मूंगफली" data-price="10" onchange="updateModalTotal()" /> एक्स्ट्रा मूंगफली</span>
+          <strong>+₹10</strong>
+        </label>
+        <label class="opt-choice">
+          <span><input type="checkbox" class="extra-opt" data-label="एक्स्ट्रा अनार / अनारदाना" data-price="15" onchange="updateModalTotal()" /> एक्स्ट्रा अनार / अनारदाना</span>
+          <strong>+₹15</strong>
+        </label>
+        <label class="opt-choice">
+          <span><input type="checkbox" class="extra-opt" data-label="एक्स्ट्रा नींबू" data-price="5" onchange="updateModalTotal()" /> एक्स्ट्रा नींबू</span>
+          <strong>+₹5</strong>
+        </label>
+      </div>
+
+      <div class="opt-group">
+        <div class="opt-title">तीखापन कैसा चाहिए?</div>
+        <select id="m-spice" style="width:100%;padding:9px;border:1px solid #d1d5db;border-radius:10px;font-size:13px;">
+          <option value="मीडियम तीखा">मीडियम तीखा</option>
+          <option value="कम तीखा">कम तीखा</option>
+          <option value="तेज तीखा">तेज तीखा</option>
+          <option value="बिना मिर्च">बिना मिर्च</option>
+        </select>
+      </div>
+
+      <div class="modal-footer">
+        <div class="qty-controls">
+          <button type="button" class="qty-btn" onclick="changeModalQty(-1)">-</button>
+          <span id="m-qty" style="font-weight:800;min-width:20px;text-align:center;">1</span>
+          <button type="button" class="qty-btn" onclick="changeModalQty(1)">+</button>
+        </div>
+        <button type="button" class="confirm-btn" id="m-add-btn" onclick="addCustomizedToCart()">कार्ट में जोड़ें • ₹0</button>
+      </div>
     </div>
-
-    <script>
-        // =========================================================
-        // 0. CUSTOM DISH ILLUSTRATIONS FOR EACH OF THE 7 CHAAT ITEMS
-        // =========================================================
-        function buildDishArtworkSvg(dishId) {
-            const saladAndPomegranate = `
-                <circle cx="85" cy="54" r="6" fill="#22C55E" stroke="#15803D" stroke-width="1.2"/>
-                <circle cx="85" cy="54" r="3.8" fill="#DCFCE7"/>
-                <circle cx="154" cy="72" r="5.5" fill="#22C55E" stroke="#15803D" stroke-width="1.2"/>
-                <circle cx="154" cy="72" r="3.3" fill="#DCFCE7"/>
-                <polygon points="98,74 108,71 110,80 100,82" fill="#EF4444"/>
-                <polygon points="135,44 144,42 145,50 136,52" fill="#DC2626"/>
-                <circle cx="122" cy="40" r="4.5" fill="none" stroke="#A855F7" stroke-width="1.8"/>
-                <ellipse cx="144" cy="57" rx="4.5" ry="2.8" transform="rotate(-20 144 57)" fill="#B45309"/>
-                <ellipse cx="113" cy="81" rx="4.5" ry="2.8" transform="rotate(15 113 81)" fill="#92400E"/>
-                <circle cx="127" cy="57" r="2.7" fill="#E11D48"/>
-                <circle cx="132" cy="61" r="2.5" fill="#F43F5E"/>
-                <circle cx="107" cy="52" r="2.5" fill="#E11D48"/>
-                <g transform="translate(166, 33) rotate(22)">
-                    <path d="M0 0 A10 7 0 0 1 16 6 L7 6 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="1.2"/>
-                    <path d="M2 5 L13 5" stroke="#FEF9C3" stroke-width="1"/>
-                </g>
-            `;
-
-            const sweetCornDots = `
-                <ellipse cx="102" cy="44" rx="3.6" ry="2.4" transform="rotate(-12 102 44)" fill="#FDE047" stroke="#CA8A04" stroke-width="0.9"/>
-                <ellipse cx="138" cy="67" rx="3.6" ry="2.4" transform="rotate(20 138 67)" fill="#FACC15" stroke="#CA8A04" stroke-width="0.9"/>
-                <ellipse cx="117" cy="68" rx="3.5" ry="2.3" transform="rotate(-8 117 68)" fill="#FDE047" stroke="#CA8A04" stroke-width="0.9"/>
-            `;
-
-            const sproutedChana = `
-                <ellipse cx="112" cy="48" rx="5.2" ry="4" fill="#5C3A21"/>
-                <path d="M116 45 L122 39" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
-                <ellipse cx="123" cy="49" rx="5" ry="3.8" fill="#5C3A21"/>
-                <path d="M127 47 L133 42" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
-                <ellipse cx="96" cy="58" rx="5" ry="3.8" fill="#5C3A21"/>
-                <path d="M91 56 L85 52" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
-                <ellipse cx="138" cy="51" rx="5" ry="3.8" fill="#5C3A21"/>
-                <path d="M142 49 L148 46" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
-                <ellipse cx="126" cy="75" rx="5" ry="3.8" fill="#5C3A21"/>
-            `;
-
-            const sproutedMoongMoth = `
-                <ellipse cx="110" cy="47" rx="4.8" ry="2.8" transform="rotate(-15 110 47)" fill="#16A34A"/>
-                <path d="M114 45 L120 40" stroke="#F8FAFC" stroke-width="1.9" stroke-linecap="round"/>
-                <ellipse cx="125" cy="46" rx="4.8" ry="2.8" transform="rotate(15 125 46)" fill="#15803D"/>
-                <path d="M129 44 L135 39" stroke="#F8FAFC" stroke-width="1.9" stroke-linecap="round"/>
-                <ellipse cx="97" cy="61" rx="4.8" ry="2.8" transform="rotate(10 97 61)" fill="#22C55E"/>
-                <path d="M92 62 L87 67" stroke="#F8FAFC" stroke-width="1.9" stroke-linecap="round"/>
-                <ellipse cx="137" cy="56" rx="4.8" ry="2.8" transform="rotate(-20 137 56)" fill="#16A34A"/>
-                <path d="M141 53 L147 50" stroke="#F8FAFC" stroke-width="1.9" stroke-linecap="round"/>
-                <ellipse cx="122" cy="76" rx="4.8" ry="2.8" transform="rotate(-10 122 76)" fill="#15803D"/>
-            `;
-
-            const boiledChana = `
-                <circle cx="112" cy="47" r="5" fill="#4A2E1B"/>
-                <circle cx="125" cy="48" r="4.8" fill="#4A2E1B"/>
-                <circle cx="96" cy="59" r="5" fill="#4A2E1B"/>
-                <circle cx="138" cy="53" r="4.8" fill="#4A2E1B"/>
-                <circle cx="125" cy="75" r="5" fill="#4A2E1B"/>
-            `;
-
-            const boiledCorn = `
-                <ellipse cx="109" cy="46" rx="4.8" ry="3.1" transform="rotate(-12 109 46)" fill="#FACC15" stroke="#CA8A04" stroke-width="0.9"/>
-                <ellipse cx="123" cy="45" rx="4.8" ry="3.1" transform="rotate(14 123 45)" fill="#FDE047" stroke="#CA8A04" stroke-width="0.9"/>
-                <ellipse cx="136" cy="48" rx="4.8" ry="3.1" transform="rotate(-8 136 48)" fill="#FACC15" stroke="#CA8A04" stroke-width="0.9"/>
-                <ellipse cx="97" cy="59" rx="4.8" ry="3.1" transform="rotate(18 97 59)" fill="#FDE047" stroke="#CA8A04" stroke-width="0.9"/>
-                <ellipse cx="119" cy="67" rx="4.8" ry="3.1" transform="rotate(-15 119 67)" fill="#FACC15" stroke="#CA8A04" stroke-width="0.9"/>
-                <ellipse cx="134" cy="68" rx="4.8" ry="3.1" transform="rotate(10 134 68)" fill="#FDE047" stroke="#CA8A04" stroke-width="0.9"/>
-            `;
-
-            const paneerCubes = `
-                <rect x="114" y="50" width="11.5" height="9.5" rx="2.2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
-                <polygon points="114,50 118,47 128,47 125.5,50" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
-                <rect x="128" y="57" width="10.5" height="9" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
-                <rect x="102" y="62" width="10" height="8.5" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
-            `;
-
-            let innerLayer = '';
-            let label = 'अंकुरित चना';
-            let pillBg = '#FEF3C7';
-            let pillText = '#92400E';
-
-            if (dishId === 1) {
-                innerLayer = sproutedChana + sweetCornDots;
-                label = 'अंकुरित चना';
-            } else if (dishId === 2) {
-                innerLayer = sproutedMoongMoth + sweetCornDots;
-                label = 'मूंग-मोठ';
-                pillBg = '#DCFCE7';
-                pillText = '#166534';
-            } else if (dishId === 3) {
-                innerLayer = boiledChana + sweetCornDots;
-                label = 'उबला चना';
-                pillBg = '#FDE68A';
-                pillText = '#78350F';
-            } else if (dishId === 4) {
-                innerLayer = boiledCorn;
-                label = 'स्वीट कॉर्न';
-                pillBg = '#FEF08A';
-                pillText = '#854D0E';
-            } else if (dishId === 5) {
-                innerLayer = sproutedMoongMoth + sweetCornDots + paneerCubes;
-                label = 'मूंग-मोठ + पनीर';
-                pillBg = '#FFE4E6';
-                pillText = '#9F1239';
-            } else if (dishId === 6) {
-                innerLayer = sproutedChana + sweetCornDots + paneerCubes;
-                label = 'चना + पनीर';
-                pillBg = '#FFE4E6';
-                pillText = '#9F1239';
-            } else if (dishId === 7) {
-                innerLayer = boiledCorn + paneerCubes;
-                label = 'कॉर्न + पनीर';
-                pillBg = '#F3E8FF';
-                pillText = '#6B21A8';
-            }
-
-            return `
-                <svg viewBox="0 0 240 124" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
-                    <rect width="240" height="124" fill="#FEF3C7"/>
-                    <ellipse cx="120" cy="100" rx="46" ry="8" fill="#D97706" opacity="0.22"/>
-                    <path d="M71 57 Q71 98 120 98 Q169 98 169 57 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
-                    <ellipse cx="120" cy="57" rx="49" ry="15" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
-                    <ellipse cx="120" cy="57" rx="43" ry="11.5" fill="#FEF9C3"/>
-                    ${innerLayer}
-                    ${saladAndPomegranate}
-                    <rect x="8" y="8" width="88" height="20" rx="8" fill="${pillBg}"/>
-                    <text x="52" y="21.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="${pillText}" font-family="Noto Sans Devanagari, sans-serif">${label}</text>
-                </svg>
-            `;
-        }
-
-        // =========================================================
-        // 1. MENU CATALOG (7 EXACT ITEMS WITH SHIFTS & INGREDIENTS)
-        // =========================================================
-        const DISHES = [
-            {
-                id: 1,
-                name: "अंकुरित चना चाट",
-                category: "sprouts",
-                timings: ["morning", "evening"],
-                timingLabel: "सुबह 7–10 व 3–8 (शाम/रात)",
-                badge: "🔥 बेस्टसेलर",
-                badgeStyle: "bg-orange-100 text-orange-700",
-                rating: "4.9",
-                halfPrice: 30,
-                fullPrice: 50,
-                description: "अंकुरित चना साथ में खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली और अनार / अनारदाना।"
-            },
-            {
-                id: 2,
-                name: "अंकुरित दाल मूंग मोठ चाट",
-                category: "sprouts",
-                timings: ["morning"],
-                timingLabel: "सुबह 7:00 - 10:00",
-                badge: "💪 हाई प्रोटीन",
-                badgeStyle: "bg-green-100 text-green-700",
-                rating: "4.9",
-                halfPrice: 30,
-                fullPrice: 50,
-                description: "अंकुरित दाल, मूंग व मोठ साथ में खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली और अनार / अनारदाना।"
-            },
-            {
-                id: 3,
-                name: "उबला चना चाट",
-                category: "boiled",
-                timings: ["evening"],
-                timingLabel: "3:00 - 8:00 (शाम/रात)",
-                badge: "उबला स्वाद",
-                badgeStyle: "bg-amber-100 text-amber-800",
-                rating: "4.8",
-                halfPrice: 30,
-                fullPrice: 50,
-                description: "उबला चना साथ में खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली और अनार / अनारदाना।"
-            },
-            {
-                id: 4,
-                name: "उबला स्वीट कॉर्न चाट",
-                category: "boiled",
-                timings: ["evening"],
-                timingLabel: "3:00 - 8:00 (शाम/रात)",
-                badge: "मीठा व चटपटा",
-                badgeStyle: "bg-yellow-100 text-yellow-800",
-                rating: "4.9",
-                halfPrice: 35,
-                fullPrice: 60,
-                description: "उबला स्वीट कॉर्न साथ में खीरा, नींबू, प्याज, टमाटर, मूंगफली और अनार / अनारदाना।"
-            },
-            {
-                id: 5,
-                name: "स्पेशल अंकुरित दाल मूंग मोठ चाट",
-                category: "special",
-                timings: ["morning"],
-                timingLabel: "सुबह 7:00 - 10:00",
-                badge: "⭐ स्पेशल पनीर",
-                badgeStyle: "bg-red-100 text-zomato-red",
-                rating: "5.0",
-                halfPrice: 45,
-                fullPrice: 75,
-                description: "अंकुरित दाल, मूंग, मोठ व पनीर साथ में खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली और अनार / अनारदाना।"
-            },
-            {
-                id: 6,
-                name: "स्पेशल अंकुरित चना चाट",
-                category: "special",
-                timings: ["morning", "evening"],
-                timingLabel: "सुबह 7–10 व 3–8 (शाम/रात)",
-                badge: "⭐ स्पेशल पनीर",
-                badgeStyle: "bg-red-100 text-zomato-red",
-                rating: "4.9",
-                halfPrice: 45,
-                fullPrice: 75,
-                description: "अंकुरित चना व पनीर साथ में खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली और अनार / अनारदाना।"
-            },
-            {
-                id: 7,
-                name: "स्पेशल स्वीट कॉर्न चाट",
-                category: "special",
-                timings: ["evening"],
-                timingLabel: "3:00 - 8:00 (शाम/रात)",
-                badge: "⭐ स्पेशल पनीर",
-                badgeStyle: "bg-purple-100 text-purple-700",
-                rating: "4.9",
-                halfPrice: 50,
-                fullPrice: 80,
-                description: "स्वीट कॉर्न व पनीर साथ में खीरा, नींबू, प्याज, टमाटर, मूंगफली और अनार / अनारदाना।"
-            }
-        ];
-
-        // =========================================================
-        // 2. APPLICATION STATE
-        // =========================================================
-        let activeCategory = 'all';
-        let activeTiming = 'all'; // 'all' | 'morning' | 'evening'
-        let cartItems = [];
-        let deliveryMode = 'delivery'; // 'delivery' | 'pickup'
-        let paymentMethod = 'upi';   // 'upi' | 'cod'
-        let upiConfirmed = false;
-        let discountActive = false;
-
-        let sheetDish = null;
-        let sheetPlateSize = 'half'; // 'half' | 'full'
-        let sheetSpice = 'मीडियम चटपटा';
-        let sheetQty = 1;
-
-        let storeConfig = {
-            whatsapp: '9876543210',
-            upi: 'Ranisangeeta117-1@okicici',
-            shareUrl: window.location.href
-        };
-
-        // =========================================================
-        // 3. MENU RENDERING & FILTERING
-        // =========================================================
-        function renderMenuGrid(list) {
-            const grid = document.getElementById('menu-grid');
-            const emptyBox = document.getElementById('empty-menu');
-            document.getElementById('menu-count').textContent = `(${list.length} आइटम)`;
-
-            if (!list.length) {
-                grid.innerHTML = '';
-                emptyBox.classList.remove('hidden');
-                return;
-            }
-
-            emptyBox.classList.add('hidden');
-            grid.innerHTML = list.map(dish => {
-                const countInCart = cartItems
-                    .filter(ci => ci.dishId === dish.id)
-                    .reduce((acc, ci) => acc + ci.qty, 0);
-
-                return `
-                <article class="bg-white rounded-2xl border border-gray-200/90 shadow-2xs hover:shadow-md transition p-4 flex flex-col justify-between gap-3">
-                    <div>
-                        <div class="dish-photo-frame mb-3">
-                            ${buildDishArtworkSvg(dish.id)}
-                        </div>
-
-                        <div class="flex items-center gap-1.5 flex-wrap mb-1">
-                            <span class="veg-mark"></span>
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${dish.badgeStyle}">${dish.badge}</span>
-                            <span class="text-xs font-extrabold text-amber-600">
-                                <i class="fa-solid fa-star text-[10px]"></i> ${dish.rating}
-                            </span>
-                        </div>
-
-                        <div class="mb-1.5">
-                            <span class="inline-flex items-center gap-1 text-[10px] font-bold bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full">
-                                <i class="fa-regular fa-clock text-zomato-red"></i> ${dish.timingLabel}
-                            </span>
-                        </div>
-
-                        <h3 class="font-extrabold text-base sm:text-lg text-gray-900 leading-snug">${dish.name}</h3>
-
-                        <div class="flex items-center gap-2 mt-2 flex-wrap">
-                            <span class="text-xs font-extrabold bg-gray-100 text-gray-800 px-2.5 py-1 rounded-lg">हाफ: ₹${dish.halfPrice}</span>
-                            <span class="text-xs font-extrabold bg-zomato-softRed text-zomato-red px-2.5 py-1 rounded-lg border border-red-100">फुल: ₹${dish.fullPrice}</span>
-                        </div>
-
-                        <p class="text-xs sm:text-[13px] text-gray-500 mt-2 leading-relaxed">${dish.description}</p>
-                    </div>
-
-                    <div class="pt-1">
-                        <button type="button" onclick="openCustomizationSheet(${dish.id})"
-                            class="w-full bg-white hover:bg-zomato-softRed active:scale-[0.99] transition border-2 border-zomato-red text-zomato-red font-black text-xs sm:text-sm py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer">
-                            <span>${countInCart > 0 ? `ADD (${countInCart}) • हाफ/फुल व एक्स्ट्रा` : 'ADD • हाफ/फुल व एक्स्ट्रा'}</span>
-                            <span>+</span>
-                        </button>
-                    </div>
-                </article>
-                `;
-            }).join('');
-        }
-
-        function setTimingFilter(timing) {
-            activeTiming = timing;
-            document.querySelectorAll('.timing-tab').forEach(btn => {
-                const t = btn.dataset.timing;
-                if (t === timing) {
-                    if (t === 'morning') {
-                        btn.className = 'timing-tab bg-amber-600 text-white border border-amber-600 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer';
-                    } else if (t === 'evening') {
-                        btn.className = 'timing-tab bg-indigo-700 text-white border border-indigo-700 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer';
-                    } else {
-                        btn.className = 'timing-tab bg-gray-900 text-white border border-gray-900 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer';
-                    }
-                } else {
-                    if (t === 'morning') {
-                        btn.className = 'timing-tab bg-amber-50 text-amber-900 border border-amber-200 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer';
-                    } else if (t === 'evening') {
-                        btn.className = 'timing-tab bg-indigo-50 text-indigo-900 border border-indigo-200 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer';
-                    } else {
-                        btn.className = 'timing-tab bg-white text-gray-700 border border-gray-200 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer';
-                    }
-                }
-            });
-
-            const heading = document.getElementById('menu-heading-title');
-            if (timing === 'morning') {
-                heading.textContent = 'सुबह 7:00 से 10:00 का मेनू';
-            } else if (timing === 'evening') {
-                heading.textContent = '3:00 से 8:00 (शाम/रात) का मेनू';
-            } else {
-                heading.textContent = 'ताज़ा चाट मेन्यू';
-            }
-
-            applyFilters();
-        }
-
-        function setCategoryFilter(cat) {
-            activeCategory = cat;
-            document.querySelectorAll('.cat-tab').forEach(btn => {
-                if (btn.dataset.cat === cat) {
-                    btn.className = 'cat-tab bg-zomato-red text-white border border-zomato-red px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer';
-                } else {
-                    btn.className = 'cat-tab bg-white text-gray-700 border border-gray-200 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer';
-                }
-            });
-            applyFilters();
-        }
-
-        function applyFilters() {
-            const q = document.getElementById('search-input').value.trim().toLowerCase();
-            const filtered = DISHES.filter(d => {
-                const timingOk = activeTiming === 'all' || d.timings.includes(activeTiming);
-                const catOk = activeCategory === 'all' || d.category === activeCategory;
-                const searchOk = !q || d.name.toLowerCase().includes(q) || d.description.toLowerCase().includes(q);
-                return timingOk && catOk && searchOk;
-            });
-            renderMenuGrid(filtered);
-        }
-
-        function updateLiveShiftStatus() {
-            const statusEl = document.getElementById('live-shift-status');
-            if (!statusEl) return;
-            const now = new Date();
-            const mins = now.getHours() * 60 + now.getMinutes();
-            const isMorning = mins >= 7 * 60 && mins <= 10 * 60;
-            const isEvening = mins >= 15 * 60 && mins <= 20 * 60;
-
-            if (isMorning) {
-                statusEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span><span>सुबह 7:00–10:00 खुला • शाम/रात: 3:00–8:00</span>`;
-            } else if (isEvening) {
-                statusEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span><span>3:00–8:00 (शाम/रात) खुला • सुबह: 7:00–10:00</span>`;
-            } else {
-                statusEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-300"></span><span>समय: सुबह 7:00–10:00 व 3:00–8:00 (शाम/रात)</span>`;
-            }
-        }
-
-        // =========================================================
-        // 4. FULL-WIDTH CUSTOMIZATION SHEET LOGIC
-        // =========================================================
-        function openCustomizationSheet(dishId) {
-            sheetDish = DISHES.find(d => d.id === dishId);
-            if (!sheetDish) return;
-
-            sheetPlateSize = 'half';
-            sheetSpice = 'मीडियम चटपटा';
-            sheetQty = 1;
-
-            document.getElementById('sheet-dish-artwork').innerHTML = buildDishArtworkSvg(sheetDish.id);
-            document.getElementById('sheet-dish-tag').textContent = sheetDish.badge;
-            document.getElementById('sheet-dish-title').textContent = sheetDish.name;
-            document.getElementById('sheet-dish-desc').textContent = sheetDish.description;
-            document.getElementById('sheet-half-price').textContent = sheetDish.halfPrice;
-            document.getElementById('sheet-full-price').textContent = sheetDish.fullPrice;
-            document.getElementById('sheet-qty-val').textContent = sheetQty;
-
-            document.querySelectorAll('.sheet-addon').forEach(chk => {
-                chk.checked = false;
-            });
-
-            setSheetPlateSize('half');
-            setSheetSpice('मीडियम चटपटा');
-            recalcSheetTotal();
-
-            document.getElementById('customize-sheet').classList.remove('hidden');
-        }
-
-        function closeCustomizeSheet() {
-            document.getElementById('customize-sheet').classList.add('hidden');
-        }
-
-        function setSheetPlateSize(size) {
-            sheetPlateSize = size;
-            const halfBtn = document.getElementById('opt-size-half');
-            const fullBtn = document.getElementById('opt-size-full');
-            const halfDot = document.getElementById('dot-size-half');
-            const fullDot = document.getElementById('dot-size-full');
-
-            if (size === 'half') {
-                halfBtn.className = 'border-2 border-zomato-red bg-zomato-softRed rounded-xl p-3 text-left transition flex items-center justify-between cursor-pointer';
-                fullBtn.className = 'border-2 border-gray-200 bg-white rounded-xl p-3 text-left transition flex items-center justify-between cursor-pointer';
-                halfDot.className = 'w-5 h-5 rounded-full border-2 border-zomato-red flex items-center justify-center shrink-0';
-                halfDot.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-zomato-red"></span>';
-                fullDot.className = 'w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center shrink-0';
-                fullDot.innerHTML = '';
-            } else {
-                fullBtn.className = 'border-2 border-zomato-red bg-zomato-softRed rounded-xl p-3 text-left transition flex items-center justify-between cursor-pointer';
-                halfBtn.className = 'border-2 border-gray-200 bg-white rounded-xl p-3 text-left transition flex items-center justify-between cursor-pointer';
-                fullDot.className = 'w-5 h-5 rounded-full border-2 border-zomato-red flex items-center justify-center shrink-0';
-                fullDot.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-zomato-red"></span>';
-                halfDot.className = 'w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center shrink-0';
-                halfDot.innerHTML = '';
-            }
-            recalcSheetTotal();
-        }
-
-        function getCheckedSheetAddons() {
-            const selected = [];
-            document.querySelectorAll('.sheet-addon:checked').forEach(chk => {
-                selected.push({
-                    code: chk.value,
-                    label: chk.dataset.label,
-                    price: parseInt(chk.dataset.price, 10)
-                });
-            });
-            return selected;
-        }
-
-        function setSheetSpice(spice) {
-            sheetSpice = spice;
-            document.querySelectorAll('.spice-option').forEach(btn => {
-                if (btn.textContent.includes(spice)) {
-                    btn.className = 'spice-option border-2 border-zomato-red bg-zomato-softRed text-zomato-red py-2.5 px-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer';
-                } else {
-                    btn.className = 'spice-option border border-gray-200 text-gray-700 py-2.5 px-1.5 rounded-xl text-xs font-bold transition cursor-pointer';
-                }
-            });
-        }
-
-        function stepSheetQty(delta) {
-            sheetQty = Math.max(1, Math.min(30, sheetQty + delta));
-            document.getElementById('sheet-qty-val').textContent = sheetQty;
-            recalcSheetTotal();
-        }
-
-        function recalcSheetTotal() {
-            if (!sheetDish) return;
-            const base = sheetPlateSize === 'half' ? sheetDish.halfPrice : sheetDish.fullPrice;
-            const addTotal = getCheckedSheetAddons().reduce((s, a) => s + a.price, 0);
-            document.getElementById('sheet-total-price').textContent = (base + addTotal) * sheetQty;
-        }
-
-        function addCustomizedItemToCart() {
-            if (!sheetDish) return;
-            const base = sheetPlateSize === 'half' ? sheetDish.halfPrice : sheetDish.fullPrice;
-            const addons = getCheckedSheetAddons();
-            const addTotal = addons.reduce((s, a) => s + a.price, 0);
-            const unitPrice = base + addTotal;
-            const addonKey = addons.map(a => a.code).sort().join('|');
-            const key = `${sheetDish.id}_${sheetPlateSize}_${sheetSpice}_${addonKey}`;
-
-            const idx = cartItems.findIndex(item => item.key === key);
-            if (idx > -1) {
-                cartItems[idx].qty += sheetQty;
-            } else {
-                cartItems.push({
-                    key,
-                    dishId: sheetDish.id,
-                    name: sheetDish.name,
-                    plateSize: sheetPlateSize,
-                    plateLabel: sheetPlateSize === 'half' ? 'हाफ प्लेट' : 'फुल प्लेट',
-                    spice: sheetSpice,
-                    addons,
-                    unitPrice,
-                    qty: sheetQty
-                });
-            }
-
-            closeCustomizeSheet();
-            refreshCartBar();
-            applyFilters();
-            showToast(`✅ ${sheetDish.name} (${sheetPlateSize === 'half' ? 'हाफ' : 'फुल'}) कार्ट में जुड़ गया!`);
-        }
-
-        // =========================================================
-        // 5. CART, DELIVERY, TIME SLOT, UPI & BILLING
-        // =========================================================
-        function refreshCartBar() {
-            const bar = document.getElementById('bottom-cart-bar');
-            const totalCount = cartItems.reduce((s, i) => s + i.qty, 0);
-            const totalAmount = cartItems.reduce((s, i) => s + (i.unitPrice * i.qty), 0);
-
-            if (totalCount === 0) {
-                bar.classList.add('hidden');
-                return;
-            }
-
-            bar.classList.remove('hidden');
-            document.getElementById('bottom-cart-count').textContent = totalCount;
-            document.getElementById('bottom-cart-label').textContent = `${totalCount} आइटम कार्ट में`;
-            document.getElementById('bottom-cart-total').textContent = totalAmount;
-        }
-
-        function openCartModal() {
-            if (!cartItems.length) {
-                showToast('कृपया पहले मेन्यू से कोई आइटम चुनें!', 'warn');
-                return;
-            }
-            renderCartItemsList();
-            updateBillSummary();
-            document.getElementById('cart-modal').classList.remove('hidden');
-        }
-
-        function closeCartModal() {
-            document.getElementById('cart-modal').classList.add('hidden');
-        }
-
-        function renderCartItemsList() {
-            const container = document.getElementById('cart-items-list');
-            if (!cartItems.length) {
-                closeCartModal();
-                return;
-            }
-
-            container.innerHTML = cartItems.map((item, index) => {
-                const addonsDesc = item.addons.length
-                    ? item.addons.map(a => `${a.label} (+₹${a.price})`).join(', ')
-                    : 'कोई एक्स्ट्रा टॉपिंग नहीं';
-
-                return `
-                <div class="pt-3 first:pt-0 flex items-start justify-between gap-3">
-                    <div class="min-w-0 flex-1">
-                        <div class="flex items-center gap-1.5">
-                            <span class="veg-mark"></span>
-                            <h5 class="font-extrabold text-sm sm:text-base text-gray-900 truncate">${item.name}</h5>
-                        </div>
-                        <p class="text-xs font-bold text-zomato-red mt-0.5">${item.plateLabel} • ${item.spice}</p>
-                        <p class="text-xs text-gray-500 mt-0.5">+ ${addonsDesc}</p>
-                        <p class="text-xs sm:text-sm font-black text-gray-900 mt-1">₹${item.unitPrice * item.qty}</p>
-                    </div>
-
-                    <div class="flex items-center border border-zomato-red bg-zomato-softRed rounded-xl px-1.5 py-1 shrink-0">
-                        <button type="button" onclick="changeCartQty(${index}, -1)" class="w-7 h-7 flex items-center justify-center text-zomato-red font-black cursor-pointer">−</button>
-                        <span class="w-6 text-center text-xs sm:text-sm font-black text-gray-900">${item.qty}</span>
-                        <button type="button" onclick="changeCartQty(${index}, 1)" class="w-7 h-7 flex items-center justify-center text-zomato-red font-black cursor-pointer">+</button>
-                    </div>
-                </div>
-                `;
-            }).join('');
-        }
-
-        function changeCartQty(idx, delta) {
-            cartItems[idx].qty += delta;
-            if (cartItems[idx].qty <= 0) {
-                cartItems.splice(idx, 1);
-            }
-            refreshCartBar();
-            applyFilters();
-            if (!cartItems.length) {
-                closeCartModal();
-                showToast('कार्ट खाली हो गया है');
-            } else {
-                renderCartItemsList();
-                updateBillSummary();
-            }
-        }
-
-        function resetCart() {
-            cartItems = [];
-            discountActive = false;
-            upiConfirmed = false;
-            refreshCartBar();
-            applyFilters();
-            closeCartModal();
-            showToast('कार्ट साफ़ कर दिया गया है');
-        }
-
-        function setDeliveryMode(mode) {
-            deliveryMode = mode;
-            const delBtn = document.getElementById('mode-delivery-btn');
-            const pickBtn = document.getElementById('mode-pickup-btn');
-            const addrBox = document.getElementById('delivery-address-box');
-
-            if (mode === 'delivery') {
-                delBtn.className = 'border-2 border-zomato-red bg-zomato-softRed text-zomato-red p-3 rounded-xl text-left transition cursor-pointer';
-                pickBtn.className = 'border-2 border-gray-200 bg-white text-gray-700 p-3 rounded-xl text-left transition cursor-pointer';
-                addrBox.classList.remove('hidden');
-            } else {
-                pickBtn.className = 'border-2 border-zomato-red bg-zomato-softRed text-zomato-red p-3 rounded-xl text-left transition cursor-pointer';
-                delBtn.className = 'border-2 border-gray-200 bg-white text-gray-700 p-3 rounded-xl text-left transition cursor-pointer';
-                addrBox.classList.add('hidden');
-            }
-            updateBillSummary();
-        }
-
-        function handleSlotChange() {
-            const val = document.getElementById('slot-select').value;
-            const customInput = document.getElementById('custom-slot-input');
-            if (val === 'custom') {
-                customInput.classList.remove('hidden');
-                customInput.focus();
-            } else {
-                customInput.classList.add('hidden');
-            }
-        }
-
-        function setPaymentMethod(method) {
-            paymentMethod = method;
-            const upiBtn = document.getElementById('pay-upi-btn');
-            const codBtn = document.getElementById('pay-cod-btn');
-            const qrPanel = document.getElementById('upi-qr-panel');
-
-            if (method === 'upi') {
-                upiBtn.className = 'border-2 border-zomato-green bg-zomato-softGreen text-zomato-green p-3 rounded-xl text-left transition cursor-pointer';
-                codBtn.className = 'border-2 border-gray-200 bg-white text-gray-700 p-3 rounded-xl text-left transition cursor-pointer';
-                qrPanel.classList.remove('hidden');
-            } else {
-                codBtn.className = 'border-2 border-zomato-green bg-zomato-softGreen text-zomato-green p-3 rounded-xl text-left transition cursor-pointer';
-                upiBtn.className = 'border-2 border-gray-200 bg-white text-gray-700 p-3 rounded-xl text-left transition cursor-pointer';
-                qrPanel.classList.add('hidden');
-            }
-        }
-
-        function toggleUpiPaid() {
-            upiConfirmed = !upiConfirmed;
-            const btn = document.getElementById('upi-paid-toggle');
-            if (upiConfirmed) {
-                btn.className = 'bg-emerald-800 text-white px-3 py-1 rounded-lg text-xs font-extrabold cursor-pointer';
-                btn.textContent = 'पेमेंट कन्फर्म ✓';
-                showToast('✅ UPI पेमेंट कन्फर्म कर दिया गया');
-            } else {
-                btn.className = 'bg-zomato-green text-white px-3 py-1 rounded-lg text-xs font-extrabold cursor-pointer';
-                btn.textContent = 'पेमेंट कर दिया';
-            }
-        }
-
-        function applyCouponCode() {
-            const code = document.getElementById('coupon-code-input').value.trim().toUpperCase();
-            const fb = document.getElementById('coupon-feedback');
-            fb.classList.remove('hidden');
-
-            if (code === 'SONU10') {
-                discountActive = true;
-                fb.className = 'text-xs font-bold text-zomato-green';
-                fb.textContent = '🎉 SONU10 लागू हो गया — 10% छूट मिल रही है!';
-                showToast('🎉 10% कूपन छूट लागू!');
-            } else {
-                discountActive = false;
-                fb.className = 'text-xs font-bold text-red-600';
-                fb.textContent = '❌ कृपया SONU10 कोड डालें।';
-            }
-            updateBillSummary();
-        }
-
-        function updateBillSummary() {
-            const itemsTotal = cartItems.reduce((s, i) => s + (i.unitPrice * i.qty), 0);
-            const discountAmt = discountActive ? Math.round(itemsTotal * 0.10) : 0;
-
-            let deliveryFee = 0;
-            let hint = '';
-
-            if (deliveryMode === 'delivery') {
-                if (itemsTotal >= 150) {
-                    deliveryFee = 0;
-                    hint = '(₹150+ पर फ्री)';
-                } else {
-                    deliveryFee = 20;
-                    hint = `(₹${150 - itemsTotal} और जोड़ें फ्री के लिए)`;
-                }
-            } else {
-                deliveryFee = 0;
-                hint = '(दुकान से पिकअप)';
-            }
-
-            const grandTotal = Math.max(0, itemsTotal - discountAmt + deliveryFee);
-
-            document.getElementById('summary-items').textContent = itemsTotal;
-
-            const discRow = document.getElementById('summary-discount-row');
-            if (discountAmt > 0) {
-                discRow.classList.remove('hidden');
-                document.getElementById('summary-discount').textContent = discountAmt;
-            } else {
-                discRow.classList.add('hidden');
-            }
-
-            document.getElementById('summary-delivery-hint').textContent = hint;
-            document.getElementById('summary-delivery').innerHTML = deliveryFee === 0
-                ? '<span class="text-zomato-green font-extrabold">फ्री (₹0)</span>'
-                : `₹${deliveryFee}`;
-            document.getElementById('summary-total').textContent = grandTotal;
-            document.getElementById('whatsapp-btn-total').textContent = grandTotal;
-
-            return { itemsTotal, discountAmt, deliveryFee, grandTotal };
-        }
-
-        // =========================================================
-        // 6. WHATSAPP ORDER, SHARE & SETTINGS
-        // =========================================================
-        function sendOrderOnWhatsApp() {
-            if (!cartItems.length) return;
-
-            const name = document.getElementById('customer-name').value.trim();
-            const phone = document.getElementById('customer-phone').value.trim();
-            const address = document.getElementById('customer-address').value.trim();
-
-            if (!name) {
-                showToast('⚠️ कृपया अपना नाम लिखें', 'err');
-                document.getElementById('customer-name').focus();
-                return;
-            }
-            if (!phone || phone.length < 10) {
-                showToast('⚠️ कृपया 10 अंकों का मोबाइल नंबर लिखें', 'err');
-                document.getElementById('customer-phone').focus();
-                return;
-            }
-            if (deliveryMode === 'delivery' && !address) {
-                showToast('⚠️ होम डिलीवरी के लिए पता लिखें', 'err');
-                document.getElementById('customer-address').focus();
-                return;
-            }
-
-            let chosenSlot = document.getElementById('slot-select').value;
-            if (chosenSlot === 'custom') {
-                chosenSlot = document.getElementById('custom-slot-input').value.trim() || 'कस्टम समय';
-            }
-
-            const { itemsTotal, discountAmt, deliveryFee, grandTotal } = updateBillSummary();
-            const payLabel = paymentMethod === 'upi'
-                ? `ऑनलाइन UPI (${storeConfig.upi})${upiConfirmed ? ' - पेमेंट कन्फर्म ✓' : ' - पेमेंट पेंडिंग'}`
-                : 'कैश / पे ऑन डिलीवरी';
-
-            let msg = `🥗 *नया ऑर्डर - सोनू अंकुरित चना चाट* 🥗\n`;
-            msg += `--------------------------------\n`;
-            msg += `👤 *नाम:* ${name}\n`;
-            msg += `📞 *मोबाइल:* ${phone}\n`;
-            msg += `🛵 *प्रकार:* ${deliveryMode === 'delivery' ? 'होम डिलीवरी' : 'दुकान से पिकअप'}\n`;
-            if (deliveryMode === 'delivery') {
-                msg += `📍 *पता:* ${address}\n`;
-            }
-            msg += `⏰ *समय स्लॉट:* ${chosenSlot}\n`;
-            msg += `💳 *पेमेंट:* ${payLabel}\n`;
-            msg += `--------------------------------\n`;
-            msg += `*आइटम्स विवरण:*\n`;
-
-            cartItems.forEach((item, i) => {
-                msg += `${i + 1}. *${item.name}* (${item.plateLabel}) × ${item.qty} = ₹${item.unitPrice * item.qty}\n`;
-                msg += `   • स्वाद: ${item.spice}\n`;
-                if (item.addons.length) {
-                    msg += `   • एक्स्ट्रा: ${item.addons.map(a => `${a.label} (+₹${a.price})`).join(', ')}\n`;
-                }
-            });
-
-            msg += `--------------------------------\n`;
-            msg += `आइटम राशि: ₹${itemsTotal}\n`;
-            if (discountAmt > 0) {
-                msg += `कूपन छूट (SONU10): -₹${discountAmt}\n`;
-            }
-            msg += `डिलीवरी चार्ज: ${deliveryFee === 0 ? 'फ्री (₹0)' : '₹' + deliveryFee}\n`;
-            msg += `💰 *कुल देय राशि: ₹${grandTotal}*\n`;
-            msg += `--------------------------------\n`;
-            msg += `कृपया ऑर्डर कन्फर्म करें! 🙏`;
-
-            const cleanPhone = storeConfig.whatsapp.replace(/\D/g, '');
-            const targetNumber = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
-            const waUrl = targetNumber
-                ? `https://wa.me/${targetNumber}?text=${encodeURIComponent(msg)}`
-                : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-
-            showToast('📲 WhatsApp पर ऑर्डर खुल रहा है...');
-            window.open(waUrl, '_blank');
-        }
-
-        function shareAppOnWhatsApp() {
-            const text = `🥗 *सोनू अंकुरित चना चाट* 🥗\n\nसमय: सुबह 7:00–10:00 व 3:00–8:00 (शाम/रात)\nसभी चाट में खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली व अनार / अनारदाना!\n✅ हाफ व फुल प्लेट उपलब्ध\n✅ एक्स्ट्रा पनीर, स्वीट कॉर्न, मूंगफली, अनार / अनारदाना व नींबू\n\nऑर्डर करने के लिए लिंक खोलें:\n${storeConfig.shareUrl}`;
-            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-        }
-
-        function openStoreSettingsModal() {
-            document.getElementById('setting-whatsapp').value = storeConfig.whatsapp;
-            document.getElementById('setting-upi').value = storeConfig.upi;
-            document.getElementById('setting-link').value = storeConfig.shareUrl;
-            document.getElementById('settings-modal').classList.remove('hidden');
-        }
-
-        function closeStoreSettingsModal() {
-            document.getElementById('settings-modal').classList.add('hidden');
-        }
-
-        function saveStoreSettings() {
-            const wp = document.getElementById('setting-whatsapp').value.trim();
-            const upi = document.getElementById('setting-upi').value.trim();
-            const link = document.getElementById('setting-link').value.trim();
-
-            if (wp) storeConfig.whatsapp = wp;
-            if (upi) storeConfig.upi = upi;
-            if (link) storeConfig.shareUrl = link;
-
-            document.getElementById('footer-phone-display').textContent = storeConfig.whatsapp;
-            document.getElementById('footer-upi-display').textContent = storeConfig.upi;
-            document.getElementById('checkout-upi-label').textContent = storeConfig.upi;
-
-            closeStoreSettingsModal();
-            showToast('✅ सेटिंग सेव हो गई!');
-        }
-
-        function copyCurrentUpi() {
-            copyToClipboard(storeConfig.upi, `UPI ID (${storeConfig.upi}) कॉपी हो गई!`);
-        }
-
-        function copyShareLink() {
-            const linkVal = document.getElementById('setting-link').value.trim() || storeConfig.shareUrl;
-            copyToClipboard(linkVal, 'ऐप लिंक कॉपी हो गया!');
-        }
-
-        function copyToClipboard(text, message) {
-            const input = document.createElement('input');
-            input.value = text;
-            document.body.appendChild(input);
-            input.select();
-            document.execCommand('copy');
-            document.body.removeChild(input);
-            showToast(`✅ ${message}`);
-        }
-
-        function showToast(msg, kind = 'ok') {
-            const area = document.getElementById('toast-area');
-            const el = document.createElement('div');
-            const color = kind === 'err' ? 'bg-red-600 text-white' : (kind === 'warn' ? 'bg-amber-600 text-white' : 'bg-gray-900 text-white');
-            el.className = `${color} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold text-center`;
-            el.textContent = msg;
-            area.appendChild(el);
-
-            setTimeout(() => {
-                el.style.opacity = '0';
-                el.style.transition = 'opacity 0.25s ease';
-                setTimeout(() => el.remove(), 250);
-            }, 2600);
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            updateLiveShiftStatus();
-            renderMenuGrid(DISHES);
-        });
-    </script>
-</body>
-</html>
-```
+  </div>
+
+  <script>
+    const UPI_ID = "Ranisangeeta117-1@okicici";
+    const DEFAULT_WA_NUMBER = "917404272553";
+    let whatsappNumber = localStorage.getItem("sonu_wa_num") || DEFAULT_WA_NUMBER;
+
+    const menuItems = [
+      { id: 1, name: "अंकुरित चना चाट", tag: "हाई प्रोटीन", shift: "morning", icon: "🌱", half: 30, full: 50, desc: "ताज़ा अंकुरित चना + खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली व अनार/अनारदाना।" },
+      { id: 2, name: "अंकुरित दाल, मूंग, मोठ चाट", tag: "हेल्दी कॉम्बो", shift: "morning", icon: "🥗", half: 35, full: 60, desc: "अंकुरित दाल, मूंग व मोठ + खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली व अनार/अनारदाना।" },
+      { id: 3, name: "उबला चना चाट", tag: "क्लासिक स्वाद", shift: "evening", icon: "🍲", half: 30, full: 50, desc: "उबला चना + खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली व अनार/अनारदाना।" },
+      { id: 4, name: "उबला स्वीट कॉर्न चाट", tag: "मीठा व चटपटा", shift: "evening", icon: "🌽", half: 35, full: 60, desc: "उबला स्वीट कॉर्न + खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली व अनार/अनारदाना।" },
+      { id: 5, name: "स्पेशल अंकुरित दाल, मूंग, मोठ चाट", tag: "पनीर स्पेशल", shift: "morning", icon: "🧀", half: 50, full: 85, desc: "स्पेशल अंकुरित दाल, मूंग, मोठ व पनीर + खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली व अनार/अनारदाना।" },
+      { id: 6, name: "स्पेशल अंकुरित चना चाट", tag: "पनीर स्पेशल", shift: "evening", icon: "🥙", half: 50, full: 85, desc: "स्पेशल अंकुरित चना व पनीर + खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली व अनार/अनारदाना।" },
+      { id: 7, name: "स्पेशल स्वीट कॉर्न चाट", tag: "पनीर स्पेशल", shift: "evening", icon: "✨", half: 50, full: 85, desc: "स्पेशल स्वीट कॉर्न व पनीर + खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली व अनार/अनारदाना।" }
+    ];
+
+    let currentShift = "all";
+    let activeItem = null;
+    let modalQty = 1;
+    let cart = [];
+    let paymentMode = "upi";
+
+    function setShiftFilter(shift, el) {
+      currentShift = shift;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      if (el) el.classList.add("active");
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const list = document.getElementById("menu-list");
+      const items = currentShift === "all" ? menuItems : menuItems.filter(i => i.shift === currentShift);
+      list.innerHTML = items.map(item => `
+        <div class="menu-item">
+          <div class="item-left">
+            <div><span class="veg-dot"></span><span class="tag">${item.tag}</span></div>
+            <div class="item-name">${item.name}</div>
+            <div class="item-prices">हाफ: ₹${item.half} • फुल: ₹${item.full}</div>
+            <p class="item-desc">${item.desc}</p>
+          </div>
+          <div class="item-right">
+            <div class="dish-box">${item.icon}</div>
+            <button type="button" class="add-btn" onclick="openModal(${item.id})">+ जोड़ें</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openModal(id) {
+      activeItem = menuItems.find(i => i.id === id);
+      if (!activeItem) return;
+      modalQty = 1;
+      document.getElementById("m-title").textContent = activeItem.name;
+      document.getElementById("m-sub").textContent = "हाफ/फुल प्लेट व एक्स्ट्रा टॉपिंग्स चुनें";
+      document.getElementById("m-half-price").textContent = "₹" + activeItem.half;
+      document.getElementById("m-full-price").textContent = "₹" + activeItem.full;
+      document.querySelector('input[name="plateSize"][value="half"]').checked = true;
+      document.querySelectorAll(".extra-opt").forEach(cb => cb.checked = false);
+      document.getElementById("m-qty").textContent = "1";
+      updateModalTotal();
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+    }
+
+    function changeModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById("m-qty").textContent = modalQty;
+      updateModalTotal();
+    }
+
+    function getModalUnitPrice() {
+      if (!activeItem) return 0;
+      const size = document.querySelector('input[name="plateSize"]:checked').value;
+      let price = size === "full" ? activeItem.full : activeItem.half;
+      document.querySelectorAll(".extra-opt:checked").forEach(cb => {
+        price += Number(cb.dataset.price || 0);
+      });
+      return price;
+    }
+
+    function updateModalTotal() {
+      const total = getModalUnitPrice() * modalQty;
+      document.getElementById("m-add-btn").textContent = `कार्ट में जोड़ें • ₹${total}`;
+    }
+
+    function addCustomizedToCart() {
+      if (!activeItem) return;
+      const size = document.querySelector('input[name="plateSize"]:checked').value;
+      const sizeLabel = size === "full" ? "फुल प्लेट" : "हाफ प्लेट";
+      const extras = Array.from(document.querySelectorAll(".extra-opt:checked")).map(cb => cb.dataset.label);
+      const spice = document.getElementById("m-spice").value;
+      const unitPrice = getModalUnitPrice();
+
+      cart.push({
+        key: Date.now() + "-" + Math.random(),
+        name: `${activeItem.name} (${sizeLabel})`,
+        extrasText: [extras.length ? extras.join(", ") : "", `तीखापन: ${spice}`].filter(Boolean).join(" | "),
+        unitPrice,
+        qty: modalQty
+      });
+
+      closeModal();
+      renderCart();
+    }
+
+    function updateCartQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function setPayment(mode) {
+      paymentMode = mode;
+      document.getElementById("tab-upi").classList.toggle("active", mode === "upi");
+      document.getElementById("tab-cod").classList.toggle("active", mode === "cod");
+      document.getElementById("qr-box").style.display = mode === "upi" ? "block" : "none";
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cart-items");
+      if (!cart.length) {
+        box.innerHTML = `<div class="cart-empty">अभी कोई आइटम नहीं जोड़ा गया है। ऊपर से किसी भी चाट पर "+ जोड़ें" दबाएँ।</div>`;
+      } else {
+        box.innerHTML = cart.map((c, i) => `
+          <div class="cart-row">
+            <div>
+              <div style="font-weight:800;">${c.name} — ₹${c.unitPrice * c.qty}</div>
+              <div style="font-size:11.5px;color:#686b78;">${c.extrasText}</div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="updateCartQty(${i}, -1)">-</button>
+              <span style="font-weight:800;min-width:18px;text-align:center;">${c.qty}</span>
+              <button type="button" class="qty-btn" onclick="updateCartQty(${i}, 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const subtotal = cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+      const orderType = document.getElementById("order-type").value;
+      const deliveryCharge = subtotal === 0 || orderType === "pickup" ? 0 : (subtotal < 150 ? 20 : 0);
+      const total = subtotal + deliveryCharge;
+
+      document.getElementById("subtotal-val").textContent = "₹" + subtotal;
+      document.getElementById("delivery-val").textContent = deliveryCharge === 0 ? "₹0 (फ्री)" : "₹" + deliveryCharge;
+      document.getElementById("total-val").textContent = "₹" + total;
+
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const sticky = document.getElementById("sticky-bar");
+      if (count > 0) {
+        sticky.classList.add("show");
+        document.getElementById("sticky-summary").textContent = `${count} आइटम • कुल ₹${total}`;
+      } else {
+        sticky.classList.remove("show");
+      }
+    }
+
+    function openSettings() {
+      const num = prompt("अपना WhatsApp नंबर (देश के कोड सहित, जैसे 917404272553) लिखें:", whatsappNumber);
+      if (num && num.trim()) {
+        whatsappNumber = num.trim().replace(/\D/g, "");
+        localStorage.setItem("sonu_wa_num", whatsappNumber);
+        alert("WhatsApp नंबर
