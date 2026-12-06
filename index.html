@@ -388,7 +388,7 @@
   <script>
     const UPI_ID = "Ranisangeeta117-1@okicici";
     const DEFAULT_WA_NUMBER = "917404272553";
-    let whatsappNumber = localStorage.getItem("sonu_wa_num") || DEFAULT_WA_NUMBER;
+    let whatsappNumber = DEFAULT_WA_NUMBER;
 
     const menuItems = [
       { id: 1, name: "अंकुरित चना चाट", tag: "हाई प्रोटीन", shift: "morning", icon: "🌱", half: 30, full: 50, desc: "ताज़ा अंकुरित चना + खीरा, नींबू, प्याज, टमाटर, स्वीट कॉर्न, मूंगफली व अनार/अनारदाना।" },
@@ -548,5 +548,38 @@
       const num = prompt("अपना WhatsApp नंबर (देश के कोड सहित, जैसे 917404272553) लिखें:", whatsappNumber);
       if (num && num.trim()) {
         whatsappNumber = num.trim().replace(/\D/g, "");
-        localStorage.setItem("sonu_wa_num", whatsappNumber);
-        alert("WhatsApp नंबर
+        alert("WhatsApp नंबर अपडेट हो गया: " + whatsappNumber);
+      }
+    }
+
+    function sendOrderWhatsApp() {
+      if (!cart.length) {
+        alert("कृपया पहले कम से कम एक आइटम चुनें।");
+        return;
+      }
+      const name = document.getElementById("cust-name").value.trim() || "ग्राहक";
+      const addr = document.getElementById("cust-address").value.trim() || "नहीं लिखा गया";
+      const slot = document.getElementById("time-slot").value;
+      const orderTypeText = document.getElementById("order-type").value === "delivery" ? "होम डिलीवरी" : "दुकान से पिकअप";
+      const payText = paymentMode === "upi" ? `ऑनलाइन UPI / QR (${UPI_ID})` : "कैश ऑन डिलीवरी";
+      const subtotal = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+      const deliveryCharge = document.getElementById("order-type").value === "pickup" ? 0 : (subtotal < 150 ? 20 : 0);
+      const total = subtotal + deliveryCharge;
+
+      const lines = cart.map((c, idx) => `${idx + 1}. ${c.name} x${c.qty} = ₹${c.unitPrice * c.qty}\n   (${c.extrasText})`).join("\n");
+      const msg = `*सोनू अंकुरित चना चाट - नया ऑर्डर*\n\nनाम: ${name}\nपता: ${addr}\nप्रकार: ${orderTypeText}\nटाइम स्लॉट: ${slot}\nपेमेंट: ${payText}\n\n*आइटम्स:*\n${lines}\n\nआइटम राशि: ₹${subtotal}\nडिलीवरी चार्ज: ₹${deliveryCharge}\n*कुल राशि: ₹${total}*`;
+
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function shareAppWhatsApp() {
+      const text = encodeURIComponent("ताज़ा और स्वादिष्ट अंकुरित चना चाट ऑर्डर करने के लिए यहाँ देखें: " + window.location.href);
+      window.open(`https://wa.me/?text=${text}`, "_blank");
+    }
+
+    document.getElementById("upi-display").textContent = "UPI ID: " + UPI_ID;
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>
